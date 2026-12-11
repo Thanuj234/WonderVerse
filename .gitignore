@@ -1,0 +1,42 @@
+# Java and Spring Boot
+**/target/
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# React
+**/node_modules/
+**/dist/
+**/build/
+npm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private configuration
+**/application-local.properties
+**/application-prod.properties
+**/application-cloud.properties
+
+# IDE
+.vscode/
+.idea/
+.settings/
+.project
+.classpath
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# User uploads
+**/uploads/
+
+# Private database backups
+**/private-backups/
