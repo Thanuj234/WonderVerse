@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Main theme */
+  --background: #101323;
+  --surface: #1E2338;
+  --sidebar: #171B30;
+
+  /* Brand */
+  --primary: #7C3AED;
+  --lavender: #A78BFA;
+  --secondary: #2DD4BF;
+  --gold: #FBBF24;
+
+  /* Text */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border: #30354C;
+
+  /* Experience worlds */
+  --explore: #38BDF8;
+  --adventure: #4ADE80;
+  --curiosity: #A78BFA;
+  --joy: #FBBF24;
+  --connect: #2DD4BF;
+  --creative: #F472B6;
+
+  /* Status */
+  --success: #22C55E;
+  --danger: #EF4444;
+
+  --brand-gradient:
+    linear-gradient(135deg, #7C3AED, #2DD4BF);
+
+  --radius: 16px;
+}
+
+[data-theme="light"] {
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --sidebar: #F1F5F9;
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --border: #E2E8F0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
