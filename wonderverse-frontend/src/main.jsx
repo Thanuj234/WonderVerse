@@ -12,7 +12,7 @@ import "./styles/global.css";
 
 import "./styles/auth.css";
 import "./styles/onboarding.css";
-
+import "./styles/profile.css";
 ReactDOM.createRoot(
   document.getElementById("root")
 ).render(

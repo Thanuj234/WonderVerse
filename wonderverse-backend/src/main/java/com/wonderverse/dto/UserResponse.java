@@ -22,7 +22,7 @@ public class UserResponse {
 
     private String country;
 
-    private String profileImage;
+    private String profileImageUrl;
 
     private Role role;
 
@@ -40,7 +40,7 @@ public class UserResponse {
             user.getEmail(),
             user.getBio(),
             user.getCountry(),
-            user.getProfileImage(),
+            user.getProfileImageUrl(),
             user.getRole(),
             user.getXp(),
             user.isOnboardingCompleted()

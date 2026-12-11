@@ -21,6 +21,7 @@ import Home from "./pages/Home";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import { useAuth } from "./context/AuthContext";
+import Profile from "./pages/Profile";
 
 function GuestRoute({ children }) {
   const { user, loading } = useAuth();
@@ -109,6 +110,15 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+  path="/profile"
+  element={<Profile />}
+/>
+
+<Route
+  path="/profile/:username"
+  element={<Profile />}
+/>
 
         <Route
           path="*"

@@ -57,8 +57,8 @@ public class User {
     @Column(length = 100)
     private String country;
 
-    @Column(length = 500)
-    private String profileImage;
+    @Column(length = 1000)
+private String profileImageUrl;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)

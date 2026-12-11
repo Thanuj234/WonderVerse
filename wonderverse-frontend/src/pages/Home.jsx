@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 import Logo from "../components/Logo";
+import { Link } from "react-router-dom";
 
 const worlds = [
   {
@@ -47,7 +48,12 @@ const worlds = [
     color: "#F472B6",
   },
 ];
-
+<Link
+  to="/profile"
+  className="primary-button"
+>
+  View my profile
+</Link>
 export default function Home() {
   const { user, logout } = useAuth();
 
