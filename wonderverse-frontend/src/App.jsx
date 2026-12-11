@@ -1,86 +1,120 @@
-import { useEffect, useState } from "react";
-import { Orbit, Server, Database } from "lucide-react";
-import { motion } from "framer-motion";
-import api from "./api/api";
-import "./styles/global.css";
-import "./App.css";
+import {
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
-function App() {
-  const [status, setStatus] = useState("Checking...");
+import { MotionConfig } from "framer-motion";
 
-  useEffect(() => {
-    api.get("/health")
-      .then((response) => {
-        setStatus(
-          response.data.status === "UP"
-            ? "Connected"
-            : "Unavailable"
-        );
-      })
-      .catch(() => {
-        setStatus("Disconnected");
-      });
-  }, []);
+import { Toaster } from "react-hot-toast";
 
-  return (
-    <main className="setup-page">
+import Landing from "./pages/Landing";
 
-      <motion.div
-        className="brand-icon"
-        animate={{ rotate: 360 }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-      >
-        <Orbit size={90} />
-      </motion.div>
+import Login from "./pages/auth/Login";
 
-      <p className="eyebrow">
-        YOUR UNIVERSE AWAITS
-      </p>
+import Register from "./pages/auth/Register";
 
-      <h1>WonderVerse</h1>
+import Onboarding from "./pages/auth/Onboarding";
 
-      <h2>The world is bigger than your feed.</h2>
+import Home from "./pages/Home";
 
-      <p className="description">
-        Discover. Experience. Connect.
-      </p>
+import ProtectedRoute from "./components/ProtectedRoute";
 
-      <div className="setup-card">
+import { useAuth } from "./context/AuthContext";
 
-        <div className="status-row">
-          <Server size={24} />
+function GuestRoute({ children }) {
+  const { user, loading } = useAuth();
 
-          <span>Spring Boot Backend</span>
-
-          <strong
-            className={
-              status === "Connected"
-                ? "connected"
-                : "pending"
-            }
-          >
-            {status}
-          </strong>
-        </div>
-
-        <div className="status-row">
-          <Database size={24} />
-          <span>Database</span>
-          <strong>MySQL</strong>
-        </div>
-
-        <p className="setup-note">
-          React + Java + Spring Boot + MySQL
-        </p>
-
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        Preparing your universe...
       </div>
+    );
+  }
 
-    </main>
-  );
+  if (user) {
+    return (
+      <Navigate
+        to={
+          user.onboardingCompleted
+            ? "/home"
+            : "/onboarding"
+        }
+        replace
+      />
+    );
+  }
+
+  return children;
 }
 
-export default App;
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 3500,
+          style: {
+            background: "#1E2338",
+            color: "#F8FAFC",
+            border: "1px solid #30354C",
+            borderRadius: "12px",
+          },
+          success: {
+            iconTheme: {
+              primary: "#2DD4BF",
+              secondary: "#101323",
+            },
+          },
+        }}
+      />
+
+      <Routes>
+        <Route path="/" element={<Landing />} />
+
+        <Route
+          path="/login"
+          element={
+            <GuestRoute>
+              <Login />
+            </GuestRoute>
+          }
+        />
+
+        <Route
+          path="/register"
+          element={
+            <GuestRoute>
+              <Register />
+            </GuestRoute>
+          }
+        />
+
+        <Route
+          path="/onboarding"
+          element={
+            <ProtectedRoute>
+              <Onboarding />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/home"
+          element={
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
+      </Routes>
+    </MotionConfig>
+  );
+}
