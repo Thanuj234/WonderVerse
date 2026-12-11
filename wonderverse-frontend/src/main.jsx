@@ -11,6 +11,7 @@ import { AuthProvider } from "./context/AuthContext";
 import "./styles/global.css";
 
 import "./styles/auth.css";
+import "./styles/onboarding.css";
 
 ReactDOM.createRoot(
   document.getElementById("root")
