@@ -1,10 +1,5 @@
 import { useEffect, useState } from "react";
-
-import {
-  Link,
-  useParams,
-} from "react-router-dom";
-
+import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 
 import {
@@ -26,14 +21,18 @@ import {
 import toast from "react-hot-toast";
 
 import Avatar from "../components/Avatar";
+import PostCard from "../components/dashboard/PostCard";
 
 import { useAuth } from "../context/AuthContext";
+import { getUserPosts } from "../api/postApi";
 
 import {
   getMyProfile,
   getUserProfile,
   updateMyProfile,
 } from "../api/profileApi";
+
+// Experience worlds
 
 const worlds = {
   EXPLORE: {
@@ -77,15 +76,31 @@ export default function Profile() {
   const isOwnProfile =
     !username || username === user?.username;
 
+  // Profile states
+
   const [profile, setProfile] = useState(null);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
-  const [editing, setEditing] = useState(false);
+  // Edit profile states
 
+  const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  // Experience timeline states
+
+  const [userPosts, setUserPosts] = useState([]);
+
+  const [timelineError, setTimelineError] =
+    useState("");
+
+  const [timelineLoading, setTimelineLoading] =
+    useState(false);
+
+  const [timelineReload, setTimelineReload] =
+    useState(0);
+
+  // Edit profile form
 
   const [form, setForm] = useState({
     fullName: "",
@@ -93,6 +108,8 @@ export default function Profile() {
     country: "",
     profileImageUrl: "",
   });
+
+  // Load user profile
 
   useEffect(() => {
 
@@ -103,6 +120,8 @@ export default function Profile() {
       setLoading(true);
       setError("");
       setEditing(false);
+      setProfile(null);
+      setUserPosts([]);
 
       try {
 
@@ -117,9 +136,12 @@ export default function Profile() {
       } catch (error) {
 
         if (active) {
+
           setError(
+            error.response?.data?.message ||
             "Unable to load this profile."
           );
+
         }
 
       } finally {
@@ -127,6 +149,7 @@ export default function Profile() {
         if (active) {
           setLoading(false);
         }
+
       }
     };
 
@@ -137,6 +160,60 @@ export default function Profile() {
     };
 
   }, [username, isOwnProfile]);
+
+  // Load experience posts
+
+  useEffect(() => {
+
+    if (!profile?.username) return;
+
+    let active = true;
+
+    const loadUserPosts = async () => {
+
+      setTimelineLoading(true);
+      setTimelineError("");
+      setUserPosts([]);
+
+      try {
+
+        const data = await getUserPosts(
+          profile.username
+        );
+
+        if (active) {
+          setUserPosts(data.content || []);
+        }
+
+      } catch (error) {
+
+        if (active) {
+
+          setTimelineError(
+            error.response?.data?.message ||
+            "Unable to load experience posts."
+          );
+
+        }
+
+      } finally {
+
+        if (active) {
+          setTimelineLoading(false);
+        }
+
+      }
+    };
+
+    loadUserPosts();
+
+    return () => {
+      active = false;
+    };
+
+  }, [profile?.username, timelineReload]);
+
+  // Open edit profile modal
 
   const openEditor = () => {
 
@@ -151,6 +228,8 @@ export default function Profile() {
     setEditing(true);
   };
 
+  // Handle form changes
+
   const handleChange = (event) => {
 
     const { name, value } = event.target;
@@ -161,6 +240,8 @@ export default function Profile() {
     }));
   };
 
+  // Save updated profile
+
   const handleSave = async (event) => {
 
     event.preventDefault();
@@ -169,57 +250,119 @@ export default function Profile() {
 
     try {
 
-      const updated =
-        await updateMyProfile(form);
+      const updated = await updateMyProfile({
+        fullName: form.fullName.trim(),
+        bio: form.bio.trim(),
+        country: form.country.trim(),
+        profileImageUrl:
+          form.profileImageUrl.trim(),
+      });
 
       setProfile(updated);
-
       setEditing(false);
+
+      // Refresh timeline author information
+
+      setTimelineReload(
+        (previous) => previous + 1
+      );
 
       toast.success(
         "Profile updated successfully!"
       );
 
       try {
+
         await refreshUser();
+
       } catch {
+
         toast.error(
           "Profile saved. Refresh the page to update your account display."
         );
+
       }
 
     } catch (error) {
 
       toast.error(
         error.response?.data?.message ||
-          "Unable to update profile."
+        "Unable to update profile."
       );
 
     } finally {
 
       setSaving(false);
+
     }
   };
+
+  // Update a post in the timeline
+
+  const handlePostUpdated = (updatedPost) => {
+
+    setUserPosts((previous) =>
+      previous.map((post) =>
+        post.id === updatedPost.id
+          ? updatedPost
+          : post
+      )
+    );
+  };
+
+  // Remove deleted post from timeline
+
+  const handlePostDeleted = (postId) => {
+
+    setUserPosts((previous) =>
+      previous.filter(
+        (post) => post.id !== postId
+      )
+    );
+  };
+
+  // Reload experience timeline
+
+  const refreshTimeline = () => {
+
+    setTimelineReload(
+      (previous) => previous + 1
+    );
+  };
+
+  // Loading screen
 
   if (loading) {
 
     return (
+
       <div className="profile-page">
+
         <p>Loading your universe...</p>
+
       </div>
+
     );
   }
+
+  // Error screen
 
   if (error || !profile) {
 
     return (
+
       <div className="profile-page">
-        <p>{error || "Profile not found."}</p>
+
+        <p>
+          {error || "Profile not found."}
+        </p>
 
         <Link to="/home">
           Return to home
         </Link>
+
       </div>
+
     );
   }
 
@@ -231,12 +374,17 @@ export default function Profile() {
       animate={{ opacity: 1, y: 0 }}
     >
 
+      {/* Back to dashboard */}
+
       <Link
         to="/home"
         className="profile-back"
       >
+
         <ArrowLeft size={18} />
+
         Back to universe
+
       </Link>
 
       {/* Profile header */}
@@ -245,7 +393,11 @@ export default function Profile() {
 
         <div className="profile-cover">
 
-          <span>MY PERSONAL UNIVERSE</span>
+          <span>
+            {isOwnProfile
+              ? "MY PERSONAL UNIVERSE"
+              : "EXPLORER'S UNIVERSE"}
+          </span>
 
           <Sparkles size={45} />
 
@@ -267,8 +419,11 @@ export default function Profile() {
                 className="profile-edit-button"
                 onClick={openEditor}
               >
+
                 <Pencil size={16} />
+
                 Edit profile
+
               </button>
 
             )}
@@ -278,7 +433,9 @@ export default function Profile() {
           <h1>{profile.fullName}</h1>
 
           <p className="profile-username">
+
             @{profile.username}
+
           </p>
 
           <div className="profile-location">
@@ -296,23 +453,38 @@ export default function Profile() {
 
           </p>
 
+          {/* Profile statistics */}
+
           <div className="profile-stats">
 
             <div>
-              <strong>{profile.xp ?? 0}</strong>
+
+              <strong>
+                {profile.xp ?? 0}
+              </strong>
+
               <span>Total XP</span>
+
             </div>
 
             <div>
-              <strong>{profile.level ?? 1}</strong>
+
+              <strong>
+                {profile.level ?? 1}
+              </strong>
+
               <span>Level</span>
+
             </div>
 
             <div>
+
               <strong>
                 {profile.interests?.length || 0}
               </strong>
+
               <span>Interests</span>
+
             </div>
 
           </div>
@@ -321,31 +493,43 @@ export default function Profile() {
 
       </section>
 
-      {/* Interests */}
+      {/* User interests */}
 
       <section className="profile-section">
 
-        <h2>My interests</h2>
+        <h2>
+          {isOwnProfile
+            ? "My interests"
+            : "Interests"}
+        </h2>
 
         <div className="profile-interests">
 
-          {profile.interests?.map((interest) => (
+          {profile.interests?.map(
+            (interest) => (
 
-            <span key={interest.id}>
-              {interest.name}
-            </span>
+              <span key={interest.id}>
 
-          ))}
+                {interest.name}
+
+              </span>
+
+            )
+          )}
 
           {!profile.interests?.length && (
-            <p>No interests selected yet.</p>
+
+            <p>
+              No interests selected yet.
+            </p>
+
           )}
 
         </div>
 
       </section>
 
-      {/* Favourite worlds */}
+      {/* Favourite experience worlds */}
 
       <section className="profile-section">
 
@@ -353,33 +537,45 @@ export default function Profile() {
 
         <div className="profile-world-grid">
 
-          {profile.preferredWorlds?.map((value) => {
+          {profile.preferredWorlds?.map(
+            (value) => {
 
-            const world = worlds[value];
+              const world = worlds[value];
 
-            if (!world) return null;
+              if (!world) return null;
 
-            const Icon = world.icon;
+              const Icon = world.icon;
 
-            return (
+              return (
 
-              <motion.div
-                key={value}
-                whileHover={{ y: -4 }}
-                className="profile-world"
-                style={{
-                  "--world-color": world.color,
-                }}
-              >
+                <motion.div
+                  key={value}
+                  whileHover={{ y: -4 }}
+                  className="profile-world"
+                  style={{
+                    "--world-color": world.color,
+                  }}
+                >
 
-                <Icon size={30} />
+                  <Icon size={30} />
 
-                <strong>{world.name}</strong>
+                  <strong>
+                    {world.name}
+                  </strong>
 
-              </motion.div>
+                </motion.div>
 
-            );
-          })}
+              );
+            }
+          )}
+
+          {!profile.preferredWorlds?.length && (
+
+            <p>
+              No favourite worlds selected yet.
+            </p>
+
+          )}
 
         </div>
 
@@ -391,21 +587,30 @@ export default function Profile() {
 
         <div className="passport-summary">
 
-          <Award size={42} color="#FBBF24" />
+          <Award
+            size={42}
+            color="#FBBF24"
+          />
 
           <div>
 
             <h2>Life Passport</h2>
 
             <p>
+
               Level {profile.level ?? 1}
+
               {" · "}
+
               {profile.xp ?? 0} XP earned
+
             </p>
 
             <small>
+
               Your experiences will become
               part of your life journey.
+
             </small>
 
           </div>
@@ -414,30 +619,148 @@ export default function Profile() {
 
       </section>
 
-      {/* Posts placeholder */}
+      {/* Experience Timeline */}
 
       <section className="profile-section">
 
-        <h2>Experience timeline</h2>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px",
+            marginBottom: "20px",
+          }}
+        >
 
-        <div className="profile-empty">
+          <h2>Experience timeline</h2>
 
-          <Sparkles size={35} />
+          <button
+            type="button"
+            className="profile-edit-button"
+            onClick={refreshTimeline}
+            disabled={timelineLoading}
+          >
 
-          <h3>Your journey starts here</h3>
+            {timelineLoading
+              ? "Loading..."
+              : "Refresh"}
 
-          <p>
-            Experience posts will appear here
-            when the social feed is connected.
-          </p>
+          </button>
 
         </div>
+
+        {/* Timeline loading */}
+
+        {timelineLoading && (
+
+          <div className="profile-empty">
+
+            <Sparkles size={30} />
+
+            <p>Loading experiences...</p>
+
+          </div>
+
+        )}
+
+        {/* Timeline error */}
+
+        {timelineError && (
+
+          <div className="profile-empty">
+
+            <p>{timelineError}</p>
+
+            <button
+              className="profile-edit-button"
+              onClick={refreshTimeline}
+            >
+
+              Try again
+
+            </button>
+
+          </div>
+
+        )}
+
+        {/* No posts available */}
+
+        {!timelineLoading &&
+          !timelineError &&
+          userPosts.length === 0 && (
+
+            <div className="profile-empty">
+
+              <Sparkles size={35} />
+
+              <h3>
+                No experiences shared yet
+              </h3>
+
+              <p>
+
+                {isOwnProfile
+                  ? "Share your first experience and begin your WonderVerse journey."
+                  : "This explorer has not shared any experiences yet."}
+
+              </p>
+
+              {isOwnProfile && (
+
+                <Link
+                  to="/home"
+                  className="profile-edit-button"
+                >
+
+                  Share an experience
+
+                </Link>
+
+              )}
+
+            </div>
+
+          )}
+
+        {/* Display actual experience posts */}
+
+        {!timelineLoading &&
+          !timelineError &&
+          userPosts.length > 0 && (
+
+            <div
+              className="wv-dashboard"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                minHeight: "auto",
+                background: "transparent",
+              }}
+            >
+
+              {userPosts.map((post) => (
+
+                <PostCard
+                  key={post.id}
+                  post={post}
+                  onUpdated={handlePostUpdated}
+                  onDeleted={handlePostDeleted}
+                />
+
+              ))}
+
+            </div>
+
+          )}
 
       </section>
 
       {/* Edit profile modal */}
 
-      {editing && (
+      {editing && isOwnProfile && (
 
         <div className="profile-modal-overlay">
 
@@ -446,14 +769,22 @@ export default function Profile() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="edit-profile-title"
-            initial={{ scale: 0.95, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
+            initial={{
+              scale: 0.95,
+              opacity: 0,
+            }}
+            animate={{
+              scale: 1,
+              opacity: 1,
+            }}
           >
 
             <div className="profile-modal-header">
 
               <h2 id="edit-profile-title">
+
                 Edit profile
+
               </h2>
 
               <button
@@ -463,10 +794,14 @@ export default function Profile() {
                 disabled={saving}
                 onClick={() => setEditing(false)}
               >
+
                 <X size={22} />
+
               </button>
 
             </div>
+
+            {/* Profile image preview */}
 
             <div className="profile-avatar-preview">
 
@@ -478,11 +813,16 @@ export default function Profile() {
 
             </div>
 
+            {/* Edit profile form */}
+
             <form onSubmit={handleSave}>
 
-              <label>Full name</label>
+              <label htmlFor="profile-full-name">
+                Full name
+              </label>
 
               <input
+                id="profile-full-name"
                 name="fullName"
                 value={form.fullName}
                 onChange={handleChange}
@@ -491,9 +831,12 @@ export default function Profile() {
                 required
               />
 
-              <label>Biography</label>
+              <label htmlFor="profile-bio">
+                Biography
+              </label>
 
               <textarea
+                id="profile-bio"
                 name="bio"
                 value={form.bio}
                 onChange={handleChange}
@@ -502,12 +845,17 @@ export default function Profile() {
               />
 
               <small>
+
                 {form.bio.length}/250 characters
+
               </small>
 
-              <label>Country</label>
+              <label htmlFor="profile-country">
+                Country
+              </label>
 
               <input
+                id="profile-country"
                 name="country"
                 value={form.country}
                 onChange={handleChange}
@@ -515,9 +863,12 @@ export default function Profile() {
                 required
               />
 
-              <label>Profile image URL</label>
+              <label htmlFor="profile-image">
+                Profile image URL
+              </label>
 
               <input
+                id="profile-image"
                 name="profileImageUrl"
                 type="url"
                 value={form.profileImageUrl}
@@ -549,5 +900,6 @@ export default function Profile() {
       )}
 
     </motion.main>
+
   );
 }

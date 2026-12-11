@@ -1,129 +1,394 @@
 import {
-  Globe,
-  Compass,
-  Brain,
-  Smile,
-  Users,
-  Palette,
-  Award,
-  LogOut,
-} from "lucide-react";
+  useEffect,
+  useState,
+  useRef,
+} from "react";
 
-import { useNavigate } from "react-router-dom";
+import {
+  Sparkles,
+  Orbit,
+} from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
 
-import Logo from "../components/Logo";
-import { Link } from "react-router-dom";
+import { getFeed } from "../api/postApi";
 
-import { UserCircle } from "lucide-react";
+import Sidebar, {
+  worlds,
+} from "../components/dashboard/Sidebar";
 
-const worlds = [
-  {
-    name: "Explore World",
-    icon: Globe,
-    color: "#38BDF8",
-  },
-  {
-    name: "Adventure World",
-    icon: Compass,
-    color: "#4ADE80",
-  },
-  {
-    name: "Curiosity World",
-    icon: Brain,
-    color: "#A78BFA",
-  },
-  {
-    name: "Joy World",
-    icon: Smile,
-    color: "#FBBF24",
-  },
-  {
-    name: "Connect World",
-    icon: Users,
-    color: "#2DD4BF",
-  },
-  {
-    name: "Creative World",
-    icon: Palette,
-    color: "#F472B6",
-  },
-];
+import Topbar from "../components/dashboard/Topbar";
+
+import RightSidebar from
+  "../components/dashboard/RightSidebar";
+
+import PostComposer from
+  "../components/dashboard/PostComposer";
+
+import PostCard from
+  "../components/dashboard/PostCard";
 
 export default function Home() {
-  const { user, logout } = useAuth();
 
-  const navigate = useNavigate();
+  const { user } = useAuth();
 
-  const handleLogout = () => {
-    logout();
+  const [selectedWorld, setSelectedWorld] =
+    useState("");
 
-    navigate("/login", { replace: true });
+  const [posts, setPosts] = useState([]);
+
+  const [page, setPage] = useState(0);
+
+  const [hasMore, setHasMore] = useState(false);
+
+  const [loading, setLoading] = useState(true);
+
+  const [error, setError] = useState("");
+
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const requestId = useRef(0);
+
+  const firstName =
+    user?.fullName?.split(" ")[0] || "Explorer";
+
+  useEffect(() => {
+
+    const currentRequest = ++requestId.current;
+
+    const loadFeed = async () => {
+
+      setLoading(true);
+      setError("");
+      setPosts([]);
+      setPage(0);
+      setHasMore(false);
+
+      try {
+
+        const data = await getFeed(
+          selectedWorld,
+          0,
+          10
+        );
+
+        if (currentRequest !== requestId.current) {
+          return;
+        }
+
+        setPosts(data.content);
+        setHasMore(!data.last);
+
+      } catch {
+
+        if (currentRequest === requestId.current) {
+          setError("Unable to load experiences.");
+        }
+
+      } finally {
+
+        if (currentRequest === requestId.current) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadFeed();
+
+    return () => {
+      requestId.current++;
+    };
+
+  }, [selectedWorld, reloadKey]);
+
+  const loadMore = async () => {
+
+    if (loading || !hasMore) return;
+
+    const currentRequest = requestId.current;
+
+    setLoading(true);
+    setError("");
+
+    try {
+
+      const nextPage = page + 1;
+
+      const data = await getFeed(
+        selectedWorld,
+        nextPage,
+        10
+      );
+
+      if (currentRequest !== requestId.current) {
+        return;
+      }
+
+      setPosts((previous) => {
+
+        const existingIds = new Set(
+          previous.map((post) => post.id)
+        );
+
+        return [
+          ...previous,
+          ...data.content.filter(
+            (post) => !existingIds.has(post.id)
+          ),
+        ];
+      });
+
+      setPage(nextPage);
+      setHasMore(!data.last);
+
+    } catch {
+
+      if (currentRequest === requestId.current) {
+        setError("Unable to load more posts.");
+      }
+
+    } finally {
+
+      if (currentRequest === requestId.current) {
+        setLoading(false);
+      }
+    }
+  };
+
+  const refreshFeed = () => {
+    setReloadKey((previous) => previous + 1);
+  };
+
+  const handlePostCreated = () => {
+    refreshFeed();
+  };
+
+  const handlePostUpdated = () => {
+    refreshFeed();
+  };
+
+  const handlePostDeleted = () => {
+    refreshFeed();
   };
 
   return (
-    <main className="landing-page">
-      <nav className="landing-nav">
-        <Logo />
-         <Link to="/profile" className="profile-nav-button">
-  <UserCircle size={22} />
-  <span>My Profile</span>
-</Link>
-        <button
-          className="secondary-button"
-          onClick={handleLogout}
-        >
-          <LogOut size={18} />
-          Logout
-        </button>
-      </nav>
 
-      <section className="landing-hero">
-        <span className="small-tag">
-          YOUR PERSONAL UNIVERSE
-        </span>
+    <div className="wv-dashboard">
 
-        <h1>
-          Hello,{" "}
-          <span className="gradient-text">
-            {user?.fullName}
-          </span>
-        </h1>
+      <Sidebar
+        selectedWorld={selectedWorld}
+        onSelectWorld={setSelectedWorld}
+      />
 
-        <p>
-          What would you like to experience today?
-        </p>
+      <div className="wv-main-layout">
 
-        <div className="xp-display">
-          <Award size={24} />
-          {user?.xp ?? 0} XP
-        </div>
-      </section>
+        <Topbar />
 
-      <section className="world-section">
-        <div className="landing-world-grid">
-          {worlds.map((world) => {
-            const Icon = world.icon;
+        <div className="wv-dashboard-content">
 
-            return (
-              <article
-                key={world.name}
-                className="landing-world-card"
-                style={{
-                  "--world-color": world.color,
-                }}
+          <main className="wv-feed">
+
+            <section className="wv-welcome">
+
+              <div>
+
+                <small>YOUR UNIVERSE AWAITS</small>
+
+                <h1>
+                  Welcome back, {firstName}! ✨
+                </h1>
+
+                <p>
+                  The world is bigger than your feed.
+                </p>
+
+                <span>
+                  Discover. Experience. Connect.
+                </span>
+
+              </div>
+
+              <Orbit size={85} />
+
+            </section>
+
+            <div className="wv-section-heading">
+
+              <h2>Explore your worlds</h2>
+
+              <Sparkles
+                size={20}
+                color="#A78BFA"
+              />
+
+            </div>
+
+            <section className="wv-world-grid">
+
+              {worlds.map((world) => {
+
+                const Icon = world.icon;
+
+                return (
+
+                  <button
+                    key={world.value}
+                    className={`wv-world-card ${
+                      selectedWorld === world.value
+                        ? "selected"
+                        : ""
+                    }`}
+                    style={{
+                      "--world-color": world.color,
+                    }}
+                    onClick={() =>
+                      setSelectedWorld(world.value)
+                    }
+                  >
+
+                    <Icon size={30} />
+
+                    <strong>{world.name}</strong>
+
+                    <small>
+                      {world.description}
+                    </small>
+
+                  </button>
+
+                );
+              })}
+
+            </section>
+
+            <PostComposer
+              selectedWorld={selectedWorld}
+              onPostCreated={handlePostCreated}
+            />
+
+            <div className="wv-section-heading">
+
+              <h2>Experience Feed</h2>
+
+              <button
+                className="wv-secondary-button"
+                onClick={refreshFeed}
               >
-                <Icon size={36} />
+                Refresh
+              </button>
 
-                <h3>{world.name}</h3>
+            </div>
 
-                <p>Coming in the next modules.</p>
-              </article>
-            );
-          })}
+            <div className="wv-feed-filters">
+
+              <button
+                className={!selectedWorld ? "active" : ""}
+                onClick={() => setSelectedWorld("")}
+              >
+                All Worlds
+              </button>
+
+              {worlds.map((world) => (
+
+                <button
+                  key={world.value}
+                  className={
+                    selectedWorld === world.value
+                      ? "active"
+                      : ""
+                  }
+                  onClick={() =>
+                    setSelectedWorld(world.value)
+                  }
+                >
+                  {world.name}
+                </button>
+
+              ))}
+
+            </div>
+
+            {error && (
+
+              <div className="wv-panel">
+
+                <p>{error}</p>
+
+                <button
+                  className="wv-secondary-button"
+                  onClick={refreshFeed}
+                >
+                  Try again
+                </button>
+
+              </div>
+
+            )}
+
+            {!loading &&
+              !error &&
+              posts.length === 0 && (
+
+                <div className="wv-panel wv-empty">
+
+                  <Sparkles
+                    size={40}
+                    color="#A78BFA"
+                  />
+
+                  <h3>Your universe is waiting</h3>
+
+                  <p>
+                    Be the first to share an experience
+                    in this world.
+                  </p>
+
+                </div>
+
+              )}
+
+            {posts.map((post) => (
+
+              <PostCard
+                key={post.id}
+                post={post}
+                onUpdated={handlePostUpdated}
+                onDeleted={handlePostDeleted}
+              />
+
+            ))}
+
+            {loading && (
+
+              <div className="wv-loading">
+
+                <div className="wv-spinner" />
+
+                Loading experiences...
+
+              </div>
+
+            )}
+
+            {hasMore && !loading && (
+
+              <button
+                className="wv-secondary-button wv-load-more"
+                onClick={loadMore}
+              >
+                Load more experiences
+              </button>
+
+            )}
+
+          </main>
+
+          <RightSidebar />
+
         </div>
-      </section>
-    </main>
+
+      </div>
+
+    </div>
   );
 }
