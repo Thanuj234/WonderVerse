@@ -16,6 +16,8 @@ import { useAuth } from "../context/AuthContext";
 import Logo from "../components/Logo";
 import { Link } from "react-router-dom";
 
+import { UserCircle } from "lucide-react";
+
 const worlds = [
   {
     name: "Explore World",
@@ -48,12 +50,7 @@ const worlds = [
     color: "#F472B6",
   },
 ];
-<Link
-  to="/profile"
-  className="primary-button"
->
-  View my profile
-</Link>
+
 export default function Home() {
   const { user, logout } = useAuth();
 
@@ -69,7 +66,10 @@ export default function Home() {
     <main className="landing-page">
       <nav className="landing-nav">
         <Logo />
-
+         <Link to="/profile" className="profile-nav-button">
+  <UserCircle size={22} />
+  <span>My Profile</span>
+</Link>
         <button
           className="secondary-button"
           onClick={handleLogout}
