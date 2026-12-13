@@ -26,7 +26,8 @@ import Profile from "./pages/Profile";
 
 import Saved from "./pages/Saved";
 
-// Prevent logged-in users from accessing login/register
+import Adventure from "./pages/Adventure";
+import LifePassport from "./pages/LifePassport";
 
 function GuestRoute({ children }) {
 
@@ -50,17 +51,12 @@ function GuestRoute({ children }) {
     return (
 
       <Navigate
-
         to={
           user.onboardingCompleted
-
             ? "/home"
-
             : "/onboarding"
         }
-
         replace
-
       />
 
     );
@@ -89,14 +85,10 @@ export default function App() {
 
       <Routes>
 
-        {/* Public landing page */}
-
         <Route
           path="/"
           element={<Landing />}
         />
-
-        {/* Authentication */}
 
         <Route
           path="/login"
@@ -116,8 +108,6 @@ export default function App() {
           }
         />
 
-        {/* Onboarding */}
-
         <Route
           path="/onboarding"
           element={
@@ -126,8 +116,6 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-
-        {/* Main dashboard */}
 
         <Route
           path="/home"
@@ -138,8 +126,6 @@ export default function App() {
           }
         />
 
-        {/* Own profile */}
-
         <Route
           path="/profile"
           element={
@@ -148,8 +134,6 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-
-        {/* Other user profile */}
 
         <Route
           path="/profile/:username"
@@ -160,8 +144,6 @@ export default function App() {
           }
         />
 
-        {/* New Saved Experiences route */}
-
         <Route
           path="/saved"
           element={
@@ -171,7 +153,22 @@ export default function App() {
           }
         />
 
-        {/* Invalid route */}
+        <Route
+          path="/adventure"
+          element={
+            <ProtectedRoute>
+              <Adventure />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+  path="/passport"
+  element={
+    <ProtectedRoute>
+      <LifePassport />
+    </ProtectedRoute>
+  }
+/>
 
         <Route
           path="*"

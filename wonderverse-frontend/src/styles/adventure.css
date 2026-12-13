@@ -1,0 +1,390 @@
+.adv-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px;
+  border-radius: 22px;
+  border: 1px solid #4ade8040;
+  background: linear-gradient(
+    135deg,
+    #123c36,
+    #1e2338 70%,
+    #172c35
+  );
+}
+
+.adv-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.adv-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4ade80;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.adv-hero h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  color: #f8fafc;
+  margin: 16px 0;
+  max-width: 450px;
+}
+
+.adv-hero p {
+  color: #cbd5e1;
+  max-width: 380px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.adv-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 8px 12px;
+  background: #4ade8015;
+  color: #4ade80;
+  border: 1px solid #4ade8030;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+.adv-hero-compass {
+  position: absolute;
+  right: 20px;
+  bottom: 10px;
+  color: #4ade8018;
+}
+
+/* Generator */
+
+.adv-generator h2,
+.adv-results h2 {
+  font-family: "Space Grotesk", sans-serif;
+  color: #f8fafc;
+  font-size: 23px;
+  margin: 0 0 10px;
+}
+
+.adv-muted,
+.adv-results-heading p {
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.7;
+}
+
+.adv-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.adv-generator h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #e2e8f0;
+  margin: 25px 0 14px;
+}
+
+.adv-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.adv-mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 10px;
+  background: #171b30;
+  border: 1px solid #30354c;
+  border-radius: 15px;
+  color: #94a3b8;
+  transition: all 0.2s ease;
+}
+
+.adv-mood span {
+  font-size: 29px;
+}
+
+.adv-mood strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.adv-mood:hover,
+.adv-mood.active {
+  background: #7c3aed20;
+  border-color: #a78bfa;
+  color: #f8fafc;
+}
+
+.adv-duration-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.adv-duration-grid button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #30354c;
+  background: #171b30;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.adv-duration-grid button.active {
+  background: #7c3aed25;
+  border-color: #a78bfa;
+  color: #c4b5fd;
+}
+
+.adv-environment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.adv-environment-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 8px;
+  border-radius: 14px;
+  border: 1px solid #30354c;
+  background: #171b30;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.adv-environment-grid button.active {
+  background: #4ade8012;
+  border-color: #4ade80;
+  color: #4ade80;
+}
+
+.adv-generate-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px;
+  background: linear-gradient(
+    135deg,
+    #15803d,
+    #0f766e
+  );
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+.adv-generate-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.adv-generate-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.adv-generator-note {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* Recommended adventures */
+
+.adv-results {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.adv-quest-card {
+  border-left: 3px solid #4ade80;
+}
+
+.adv-quest-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.adv-quest-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: #4ade8015;
+  color: #4ade80;
+}
+
+.adv-match {
+  font-size: 11px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  color: #4ade80;
+  background: #4ade8015;
+}
+
+.adv-category {
+  display: block;
+  color: #a78bfa;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.adv-quest-card p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.adv-quest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 16px 0;
+}
+
+.adv-quest-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.adv-quest-meta .adv-xp {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.adv-details-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  background: #171b30;
+  border: 1px solid #30354c;
+  border-radius: 10px;
+  color: #c4b5fd;
+  font-size: 13px;
+}
+
+.adv-instructions {
+  padding: 18px 0;
+}
+
+.adv-instructions h3 {
+  color: #f8fafc;
+  font-size: 15px;
+}
+
+.adv-instructions ol {
+  padding-left: 22px;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.adv-safety {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: #2dd4bf10;
+  border: 1px solid #2dd4bf25;
+  border-radius: 10px;
+  color: #2dd4bf;
+}
+
+.adv-safety svg {
+  flex-shrink: 0;
+}
+
+.adv-safety p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.adv-start-button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 16px;
+  border: 1px solid #30354c;
+  border-radius: 10px;
+  background: #171b30;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.adv-error {
+  color: #f87171;
+}
+
+.adv-empty {
+  text-align: center;
+  padding: 30px;
+  color: #94a3b8;
+}
+
+.adv-empty svg {
+  color: #4ade80;
+}
+
+@media (max-width: 600px) {
+
+  .adv-hero {
+    padding: 24px;
+  }
+
+  .adv-mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .adv-quest-meta {
+    gap: 12px;
+  }
+
+  .adv-hero-compass {
+    right: -35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .adv-mood,
+  .adv-generate-button {
+    transition: none;
+  }
+}

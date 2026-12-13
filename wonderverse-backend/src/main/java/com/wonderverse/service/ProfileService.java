@@ -186,16 +186,27 @@ public class ProfileService {
             .toList();
 
     return new ProfileResponse(
+
         user.getId(),
+
         user.getFullName(),
+
         user.getUsername(),
+
         user.getBio(),
+
         user.getCountry(),
+
         user.getLanguage(),
+
         user.getProfileImageUrl(),
+
         user.getXp(),
-        1,
+
+        Math.max(0, user.getXp()) / 100 + 1,
+
         interests,
+
         new HashSet<>(
             user.getPreferredWorlds()
         )

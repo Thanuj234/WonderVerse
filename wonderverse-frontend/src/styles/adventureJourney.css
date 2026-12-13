@@ -1,0 +1,371 @@
+/* Adventure statistics */
+
+.adv-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.adv-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.adv-stat strong {
+  color: #f8fafc;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 28px;
+}
+
+.adv-stat span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.adv-total-xp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.adv-total-xp strong {
+  margin-left: auto;
+  color: #fbbf24;
+  white-space: nowrap;
+}
+
+/* Main navigation */
+
+.adv-main-tabs,
+.adv-journey-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #30354c;
+  background: #171b30;
+  border-radius: 13px;
+}
+
+.adv-main-tabs button,
+.adv-journey-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.adv-main-tabs button.active,
+.adv-journey-tabs button.active {
+  background: #4ade8012;
+  border-color: #4ade8035;
+  color: #4ade80;
+}
+
+.adv-journey-tabs button span {
+  background: #30354c;
+  border-radius: 20px;
+  padding: 3px 7px;
+  font-size: 10px;
+}
+
+/* Adventure history */
+
+.adv-my-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.adv-journey-card h2,
+.adv-my-journey h2 {
+  color: #f8fafc;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.adv-journey-card p {
+  color: #94a3b8;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.adv-status {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+.adv-status.in_progress {
+  background: #fbbf2415;
+  color: #fbbf24;
+}
+
+.adv-status.completed {
+  background: #4ade8015;
+  color: #4ade80;
+}
+
+.adv-status.cancelled {
+  background: #f8717115;
+  color: #f87171;
+}
+
+/* Action buttons */
+
+.adv-complete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(
+    135deg,
+    #15803d,
+    #0f766e
+  );
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.adv-complete-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.adv-complete-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.adv-cancel-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #30354c;
+  border-radius: 10px;
+  background: #171b30;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.adv-cancel-button:hover:not(:disabled) {
+  color: #f87171;
+  border-color: #f87171;
+}
+
+.adv-cancel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Experience submission */
+
+.adv-completion-form {
+  padding: 18px;
+  margin-top: 16px;
+  border-radius: 15px;
+  border: 1px solid #30354c;
+  background: #171b30;
+}
+
+.adv-completion-form h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #f8fafc;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.adv-completion-form label {
+  display: block;
+  color: #cbd5e1;
+  font-size: 12px;
+  margin: 14px 0 9px;
+}
+
+.adv-completion-form textarea,
+.adv-completion-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #30354c;
+  border-radius: 10px;
+  background: #101323;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 13px;
+}
+
+.adv-completion-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.adv-completion-form textarea:focus,
+.adv-completion-form input:focus {
+  outline: none;
+  border-color: #a78bfa;
+}
+
+.adv-completion-form small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 7px;
+  text-align: right;
+}
+
+/* Completed experience */
+
+.adv-completed-details {
+  padding: 18px;
+  margin-top: 12px;
+  border: 1px solid #2dd4bf25;
+  background: #2dd4bf08;
+  border-radius: 12px;
+}
+
+.adv-completed-details h3 {
+  color: #2dd4bf;
+  font-size: 15px;
+}
+
+.adv-completed-details p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.adv-completed-details img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+.adv-completed-details img[hidden] {
+  display: none;
+}
+
+.adv-completed-details small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* Celebration modal */
+
+.adv-celebration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #000000b0;
+  backdrop-filter: blur(8px);
+}
+
+.adv-celebration {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 35px;
+  border: 1px solid #fbbf2440;
+  border-radius: 24px;
+  background: #1e2338;
+  text-align: center;
+  box-shadow: 0 0 50px #fbbf2410;
+}
+
+.adv-celebration h1 {
+  color: #f8fafc;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 27px;
+  margin: 20px 0 12px;
+}
+
+.adv-celebration p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.adv-celebration-xp {
+  color: #fbbf24;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 45px;
+  font-weight: 700;
+  margin: 22px 0;
+}
+
+@media (max-width: 600px) {
+
+  .adv-stat-grid {
+    gap: 7px;
+  }
+
+  .adv-stat {
+    padding: 15px 6px;
+  }
+
+  .adv-stat strong {
+    font-size: 23px;
+  }
+
+  .adv-stat span {
+    font-size: 10px;
+  }
+
+  .adv-main-tabs button,
+  .adv-journey-tabs button {
+    font-size: 11px;
+    padding: 10px 5px;
+  }
+
+  .adv-main-tabs button svg {
+    width: 15px;
+    flex-shrink: 0;
+  }
+
+  .adv-celebration {
+    padding: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .adv-complete-button {
+    transition: none;
+  }
+}

@@ -87,7 +87,17 @@ export default function Sidebar({
 
   const isHome = location.pathname === "/home";
 
+  const isAdventure =
+    location.pathname === "/adventure";
+
   const handleWorld = (world) => {
+
+    if (world === "ADVENTURE") {
+
+      navigate("/adventure");
+
+      return;
+    }
 
     if (isHome && onSelectWorld) {
 
@@ -96,11 +106,8 @@ export default function Sidebar({
     } else {
 
       navigate(
-
         world
-
           ? `/home?world=${world}`
-
           : "/home"
       );
     }
@@ -119,8 +126,6 @@ export default function Sidebar({
 
     <aside className="wv-sidebar">
 
-      {/* Brand */}
-
       <Link
         to="/home"
         className="wv-brand"
@@ -134,8 +139,6 @@ export default function Sidebar({
         <span>WonderVerse</span>
 
       </Link>
-
-      {/* Main navigation */}
 
       <div className="wv-nav-label">
 
@@ -159,17 +162,23 @@ export default function Sidebar({
 
       </button>
 
-      {/* Six experience worlds */}
-
       <div className="wv-nav-label">
 
         EXPERIENCE WORLDS
 
       </div>
 
-      {worlds.map((world) => {
+      {worlds.map(world => {
 
         const Icon = world.icon;
+
+        const active =
+          world.value === "ADVENTURE"
+
+            ? isAdventure
+
+            : isHome &&
+              selectedWorld === world.value;
 
         return (
 
@@ -177,10 +186,7 @@ export default function Sidebar({
             type="button"
             key={world.value}
             className={`wv-nav-item ${
-              isHome &&
-              selectedWorld === world.value
-                ? "active"
-                : ""
+              active ? "active" : ""
             }`}
             onClick={() =>
               handleWorld(world.value)
@@ -198,8 +204,6 @@ export default function Sidebar({
 
         );
       })}
-
-      {/* Personal navigation */}
 
       <div className="wv-nav-label">
 
@@ -222,20 +226,14 @@ export default function Sidebar({
 
       </NavLink>
 
-      <button
-        type="button"
-        className="wv-nav-item"
-        disabled
-        title="Life Passport coming in Day 3"
-      >
+      <Link
+  to="/passport"
+  className="wv-nav-item"
+>
+  <BookOpen size={20} />
 
-        <BookOpen size={20} />
-
-        <span>Life Passport</span>
-
-      </button>
-
-      {/* Working Saved navigation */}
+  <span>Life Passport</span>
+</Link>
 
       <NavLink
         to="/saved"
@@ -256,7 +254,6 @@ export default function Sidebar({
         type="button"
         className="wv-nav-item"
         disabled
-        title="Settings coming soon"
       >
 
         <Settings size={20} />
@@ -264,8 +261,6 @@ export default function Sidebar({
         <span>Settings</span>
 
       </button>
-
-      {/* Logout */}
 
       <button
         type="button"
