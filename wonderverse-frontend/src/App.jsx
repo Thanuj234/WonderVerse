@@ -28,6 +28,9 @@ import Saved from "./pages/Saved";
 
 import Adventure from "./pages/Adventure";
 import LifePassport from "./pages/LifePassport";
+import ExploreWorld from "./pages/ExploreWorld";
+
+import CountryDetails from "./pages/CountryDetails";
 
 function GuestRoute({ children }) {
 
@@ -166,6 +169,23 @@ export default function App() {
   element={
     <ProtectedRoute>
       <LifePassport />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/explore"
+  element={
+    <ProtectedRoute>
+      <ExploreWorld />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/explore/:countryCode"
+  element={
+    <ProtectedRoute>
+      <CountryDetails />
     </ProtectedRoute>
   }
 />

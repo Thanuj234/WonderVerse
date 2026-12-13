@@ -1,0 +1,437 @@
+/* Cultural experience section */
+
+.cultural-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cultural-section-heading h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  margin: 0 0 8px;
+  color: #f8fafc;
+}
+
+.cultural-section-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Progress */
+
+.cultural-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.cultural-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.cultural-progress-heading h3 {
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+
+.cultural-progress-heading p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.cultural-progress-heading > strong {
+  color: #38bdf8;
+  font-size: 26px;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.cultural-progress-track {
+  height: 8px;
+  background: #30354c;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.cultural-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #38bdf8,
+    #2dd4bf
+  );
+}
+
+/* Experience cards */
+
+.cultural-card {
+  border: 1px solid #30354c;
+  border-radius: 18px;
+  background: #1e2338;
+  overflow: hidden;
+}
+
+.cultural-card:hover {
+  border-color: var(--experience-color);
+}
+
+.cultural-card-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border: none;
+  background: transparent;
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cultural-type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  color: var(--experience-color);
+  background: color-mix(
+    in srgb,
+    var(--experience-color) 12%,
+    transparent
+  );
+}
+
+.cultural-card-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.cultural-card-heading > small {
+  color: var(--experience-color);
+  font-size: 11px;
+}
+
+.cultural-card-heading h3 {
+  font-size: 16px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.cultural-card-heading > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.cultural-chevron {
+  flex-shrink: 0;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+}
+
+.cultural-chevron.open {
+  transform: rotate(180deg);
+}
+
+.cultural-card-body {
+  padding: 0 20px 22px;
+}
+
+.cultural-description {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* Local Eyes */
+
+.cultural-story {
+  background: #171b30;
+  border: 1px solid #30354c;
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.cultural-story p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #e2e8f0;
+}
+
+.cultural-story small,
+.cultural-notice {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+/* Parallel Day timeline */
+
+.cultural-timeline {
+  padding: 18px 5px 0;
+}
+
+.cultural-timeline-item {
+  display: flex;
+  position: relative;
+  gap: 17px;
+  padding: 0 0 25px 22px;
+  border-left: 2px solid #a78bfa40;
+}
+
+.cultural-timeline-item:last-child {
+  border-left-color: transparent;
+  padding-bottom: 10px;
+}
+
+.cultural-timeline-dot {
+  position: absolute;
+  top: 4px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 0 4px #a78bfa20;
+}
+
+.cultural-timeline-item strong {
+  color: #a78bfa;
+  font-size: 12px;
+}
+
+.cultural-timeline-item p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 6px;
+}
+
+/* Activity instructions */
+
+.cultural-instructions {
+  background: #171b30;
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.cultural-instructions h4 {
+  margin: 0 0 16px;
+  color: #fbbf24;
+  font-size: 14px;
+}
+
+.cultural-instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.cultural-instruction:last-child {
+  margin-bottom: 0;
+}
+
+.cultural-instruction > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fbbf2415;
+  color: #fbbf24;
+  font-size: 12px;
+}
+
+.cultural-instruction p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Reflection form */
+
+.cultural-reflection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cultural-reflection label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.cultural-reflection textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 13px;
+  border: 1px solid #30354c;
+  border-radius: 12px;
+  background: #171b30;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  outline: none;
+}
+
+.cultural-reflection textarea:focus {
+  border-color: var(--experience-color);
+}
+
+.cultural-reflection small {
+  align-self: flex-end;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.cultural-complete-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 11px;
+  background: var(--experience-color);
+  color: #101323;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cultural-complete-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Completed experience */
+
+.cultural-completed {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #4ade8035;
+  border-radius: 12px;
+  background: #4ade8008;
+}
+
+.cultural-completed > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4ade80;
+  font-size: 13px;
+}
+
+.cultural-completed small {
+  display: block;
+  margin-top: 13px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.cultural-completed p {
+  margin-top: 7px;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Journey completed */
+
+.cultural-celebration {
+  padding: 30px 20px;
+  border: 1px solid #fbbf2440;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #fbbf2410,
+    #1e2338
+  );
+  text-align: center;
+}
+
+.cultural-celebration > svg {
+  color: #fbbf24;
+}
+
+.cultural-celebration h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 21px;
+  margin: 14px 0 10px;
+  color: #fbbf24;
+}
+
+.cultural-celebration p {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.cultural-celebration small {
+  display: block;
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.cultural-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Responsive design */
+
+@media (max-width: 500px) {
+
+  .cultural-card-header {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .cultural-card-heading h3 {
+    font-size: 14px;
+  }
+
+  .cultural-type-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cultural-card-body {
+    padding: 0 15px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cultural-chevron {
+    transition: none;
+  }
+}
