@@ -1,0 +1,344 @@
+/* Comment container */
+
+.wv-comments {
+  margin: 8px 0 14px;
+}
+
+/* Comment toggle button */
+
+.wv-comment-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.wv-comment-toggle:hover:not(:disabled),
+.wv-comment-toggle.active {
+  background: #38bdf812;
+  color: #38bdf8;
+  border-color: #38bdf830;
+}
+
+.wv-comment-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.wv-comment-toggle .rotated {
+  transform: rotate(180deg);
+}
+
+/* Main comment section */
+
+.wv-comment-section {
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #30354c;
+}
+
+.wv-comment-heading {
+  margin-bottom: 16px;
+}
+
+.wv-comment-heading h4 {
+  color: #f8fafc;
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.wv-comment-heading small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* New comment form */
+
+.wv-comment-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.wv-comment-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.wv-comment-input textarea,
+.wv-comment-edit textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  background: #101323;
+  border: 1px solid #30354c;
+  color: #f8fafc;
+  padding: 12px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.wv-comment-input textarea:focus,
+.wv-comment-edit textarea:focus {
+  border-color: #a78bfa;
+}
+
+.wv-comment-input small {
+  display: block;
+  text-align: right;
+  color: #94a3b8;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* Send button */
+
+.wv-comment-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: #7c3aed;
+  color: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.wv-comment-send:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.wv-comment-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Comment list */
+
+.wv-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.wv-comment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wv-comment-bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #30354c;
+  border-radius: 0 14px 14px 14px;
+  background: #171b30;
+}
+
+.wv-comment-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.wv-comment-author a {
+  color: #f8fafc;
+  text-decoration: none;
+}
+
+.wv-comment-author a:hover {
+  color: #a78bfa;
+}
+
+.wv-comment-author strong {
+  font-size: 13px;
+}
+
+.wv-comment-author small {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.wv-comment-bubble p {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Edit and delete controls */
+
+.wv-comment-controls {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.wv-comment-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.wv-comment-controls button:first-child:hover {
+  color: #a78bfa;
+}
+
+.wv-comment-controls button:last-child:hover {
+  color: #f87171;
+}
+
+.wv-comment-edited {
+  display: block;
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+/* Comment edit form */
+
+.wv-comment-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.wv-comment-edit-actions button {
+  border: 1px solid #30354c;
+  border-radius: 8px;
+  padding: 7px 13px;
+  color: #e2e8f0;
+  background: #1e2338;
+  font-size: 12px;
+}
+
+.wv-comment-edit-actions button[type="submit"] {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: white;
+}
+
+/* Empty comment section */
+
+.wv-comment-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px;
+  color: #94a3b8;
+  gap: 6px;
+}
+
+.wv-comment-empty svg {
+  color: #a78bfa;
+}
+
+.wv-comment-empty p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.wv-comment-empty small {
+  font-size: 11px;
+}
+
+/* Loading and error */
+
+.wv-comment-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 12px;
+  padding: 12px;
+}
+
+.wv-comment-status button {
+  color: #a78bfa;
+  border: none;
+  background: transparent;
+}
+
+/* Pagination */
+
+.wv-load-comments {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid #30354c;
+  border-radius: 10px;
+  background: transparent;
+  color: #a78bfa;
+  font-size: 12px;
+}
+
+.wv-load-comments:hover:not(:disabled) {
+  background: #7c3aed15;
+}
+
+.wv-comments button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 500px) {
+
+  .wv-comment-form,
+  .wv-comment-item {
+    gap: 7px;
+  }
+
+  .wv-comment-bubble {
+    padding: 10px;
+  }
+
+  .wv-comment-author {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wv-comment-send {
+    width: 35px;
+    height: 35px;
+  }
+
+  .wv-comment-input textarea {
+    padding: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wv-comment-toggle,
+  .wv-comment-toggle svg,
+  .wv-comment-send {
+    transition: none;
+  }
+}

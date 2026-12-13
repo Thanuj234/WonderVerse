@@ -8,6 +8,10 @@ import { MotionConfig } from "framer-motion";
 
 import { Toaster } from "react-hot-toast";
 
+import { useAuth } from "./context/AuthContext";
+
+import ProtectedRoute from "./components/ProtectedRoute";
+
 import Landing from "./pages/Landing";
 
 import Login from "./pages/auth/Login";
@@ -18,32 +22,47 @@ import Onboarding from "./pages/auth/Onboarding";
 
 import Home from "./pages/Home";
 
-import ProtectedRoute from "./components/ProtectedRoute";
-
-import { useAuth } from "./context/AuthContext";
 import Profile from "./pages/Profile";
 
+import Saved from "./pages/Saved";
+
+// Prevent logged-in users from accessing login/register
+
 function GuestRoute({ children }) {
+
   const { user, loading } = useAuth();
 
   if (loading) {
+
     return (
+
       <div className="loading-screen">
-        Preparing your universe...
+
+        Loading WonderVerse...
+
       </div>
+
     );
   }
 
   if (user) {
+
     return (
+
       <Navigate
+
         to={
           user.onboardingCompleted
+
             ? "/home"
+
             : "/onboarding"
         }
+
         replace
+
       />
+
     );
   }
 
@@ -51,29 +70,33 @@ function GuestRoute({ children }) {
 }
 
 export default function App() {
+
   return (
+
     <MotionConfig reducedMotion="user">
+
       <Toaster
         position="top-right"
         toastOptions={{
-          duration: 3500,
           style: {
             background: "#1E2338",
             color: "#F8FAFC",
             border: "1px solid #30354C",
             borderRadius: "12px",
           },
-          success: {
-            iconTheme: {
-              primary: "#2DD4BF",
-              secondary: "#101323",
-            },
-          },
         }}
       />
 
       <Routes>
-        <Route path="/" element={<Landing />} />
+
+        {/* Public landing page */}
+
+        <Route
+          path="/"
+          element={<Landing />}
+        />
+
+        {/* Authentication */}
 
         <Route
           path="/login"
@@ -93,6 +116,8 @@ export default function App() {
           }
         />
 
+        {/* Onboarding */}
+
         <Route
           path="/onboarding"
           element={
@@ -102,6 +127,8 @@ export default function App() {
           }
         />
 
+        {/* Main dashboard */}
+
         <Route
           path="/home"
           element={
@@ -110,21 +137,52 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route
-  path="/profile"
-  element={<Profile />}
-/>
 
-<Route
-  path="/profile/:username"
-  element={<Profile />}
-/>
+        {/* Own profile */}
+
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Other user profile */}
+
+        <Route
+          path="/profile/:username"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* New Saved Experiences route */}
+
+        <Route
+          path="/saved"
+          element={
+            <ProtectedRoute>
+              <Saved />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Invalid route */}
 
         <Route
           path="*"
-          element={<Navigate to="/" replace />}
+          element={
+            <Navigate to="/" replace />
+          }
         />
+
       </Routes>
+
     </MotionConfig>
+
   );
 }

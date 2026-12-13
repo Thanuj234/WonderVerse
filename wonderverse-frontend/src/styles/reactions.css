@@ -1,0 +1,197 @@
+/* Reaction container */
+
+.wv-reaction-bar {
+  position: relative;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #30354c;
+}
+
+/* Reaction counts */
+
+.wv-reaction-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.wv-reaction-summary > small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.wv-reaction-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wv-reaction-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #101323;
+  border: 1px solid #30354c;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+/* Main reaction button */
+
+.wv-reaction-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wv-react-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.wv-react-button:hover:not(:disabled) {
+  color: #f472b6;
+  background: #f472b612;
+}
+
+.wv-react-button.reacted {
+  color: #c4b5fd;
+  border-color: #7c3aed55;
+  background: #7c3aed20;
+}
+
+.wv-remove-reaction {
+  background: transparent;
+  border: 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.wv-remove-reaction:hover:not(:disabled) {
+  color: #f87171;
+}
+
+/* Reaction selection popup */
+
+.wv-reaction-picker {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 15;
+
+  width: min(360px, 100%);
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  background: #171b30;
+  border: 1px solid #7c3aed55;
+  border-radius: 18px;
+  padding: 12px;
+
+  box-shadow: 0 15px 45px #00000066;
+}
+
+.wv-reaction-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-width: 0;
+  padding: 12px 5px;
+
+  border: 1px solid #30354c;
+  border-radius: 12px;
+
+  background: #1e2338;
+  color: #e2e8f0;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.wv-reaction-option:hover:not(:disabled),
+.wv-reaction-option.selected {
+  background: #7c3aed30;
+  border-color: #a78bfa;
+}
+
+.wv-reaction-emoji {
+  display: block;
+  font-size: 27px;
+  transition: transform 0.2s ease;
+}
+
+.wv-reaction-option:hover:not(:disabled)
+.wv-reaction-emoji {
+  transform: scale(1.25);
+}
+
+.wv-reaction-option small {
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Loading and error */
+
+.wv-reaction-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 500px) {
+
+  .wv-reaction-picker {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .wv-reaction-option {
+    padding: 9px 3px;
+  }
+
+  .wv-reaction-emoji {
+    font-size: 24px;
+  }
+
+  .wv-reaction-option small {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .wv-reaction-option,
+  .wv-reaction-emoji,
+  .wv-react-button {
+    transition: none;
+  }
+}

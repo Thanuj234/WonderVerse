@@ -1,18 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
 
 import {
   Pencil,
   Trash2,
-  Heart,
-  MessageCircle,
-  Bookmark,
 } from "lucide-react";
 
 import toast from "react-hot-toast";
 
 import Avatar from "../Avatar";
+
+import ReactionBar from "./ReactionBar";
+
+import CommentSection from "./CommentSection";
+
+import BookmarkButton from "./BookmarkButton";
 
 import {
   updatePost,
@@ -25,15 +28,22 @@ export default function PostCard({
   post,
   onUpdated,
   onDeleted,
+  onBookmarkChanged,
 }) {
 
   const [editing, setEditing] = useState(false);
+
   const [busy, setBusy] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
+
+  const [imageFailed, setImageFailed] =
+    useState(false);
 
   const [form, setForm] = useState({
+
     content: post.content,
+
     imageUrl: post.imageUrl || "",
+
     world: post.world,
   });
 
@@ -41,41 +51,68 @@ export default function PostCard({
     (item) => item.value === post.world
   );
 
+  useEffect(() => {
+
+    setImageFailed(false);
+
+  }, [post.imageUrl]);
+
+  // Open edit form
+
   const handleEdit = () => {
 
     setForm({
+
       content: post.content,
+
       imageUrl: post.imageUrl || "",
+
       world: post.world,
     });
 
     setEditing(true);
   };
 
+  // Update post
+
   const handleUpdate = async (event) => {
 
     event.preventDefault();
+
+    if (!form.content.trim() || busy) return;
 
     setBusy(true);
 
     try {
 
       const updated = await updatePost(
+
         post.id,
-        form
+
+        {
+
+          content: form.content.trim(),
+
+          imageUrl: form.imageUrl.trim(),
+
+          world: form.world,
+        }
       );
 
       setImageFailed(false);
+
       setEditing(false);
 
-      onUpdated(updated);
+      onUpdated?.(updated);
 
       toast.success("Post updated!");
 
     } catch (error) {
 
       toast.error(
+
         error.response?.data?.message ||
+
         "Unable to update post."
       );
 
@@ -85,9 +122,16 @@ export default function PostCard({
     }
   };
 
+  // Delete post
+
   const handleDelete = async () => {
 
-    if (!window.confirm("Delete this experience?")) {
+    if (busy) return;
+
+    if (!window.confirm(
+      "Delete this experience?"
+    )) {
+
       return;
     }
 
@@ -97,14 +141,16 @@ export default function PostCard({
 
       await deletePost(post.id);
 
-      onDeleted(post.id);
+      onDeleted?.(post.id);
 
       toast.success("Post deleted.");
 
     } catch (error) {
 
       toast.error(
+
         error.response?.data?.message ||
+
         "Unable to delete post."
       );
 
@@ -117,6 +163,8 @@ export default function PostCard({
   return (
 
     <article className="wv-panel wv-post">
+
+      {/* Author information */}
 
       <div className="wv-post-header">
 
@@ -133,7 +181,9 @@ export default function PostCard({
 
           <div>
 
-            <strong>{post.author.fullName}</strong>
+            <strong>
+              {post.author.fullName}
+            </strong>
 
             <small>
               @{post.author.username}
@@ -148,21 +198,27 @@ export default function PostCard({
           <div className="wv-post-menu">
 
             <button
+              type="button"
               className="wv-icon-button"
               onClick={handleEdit}
               disabled={busy}
               aria-label="Edit post"
             >
+
               <Pencil size={17} />
+
             </button>
 
             <button
+              type="button"
               className="wv-icon-button wv-danger"
               onClick={handleDelete}
               disabled={busy}
               aria-label="Delete post"
             >
+
               <Trash2 size={17} />
+
             </button>
 
           </div>
@@ -171,23 +227,34 @@ export default function PostCard({
 
       </div>
 
+      {/* World and date */}
+
       <div className="wv-post-meta">
 
         <span
           className="wv-world-badge"
           style={{
             color: world?.color,
-            background: `${world?.color || "#A78BFA"}18`,
+            background:
+              `${world?.color || "#A78BFA"}18`,
           }}
         >
+
           {world?.name || post.world}
+
         </span>
 
         <small>
-          {new Date(post.createdAt).toLocaleString()}
+
+          {new Date(
+            post.createdAt
+          ).toLocaleString()}
+
         </small>
 
       </div>
+
+      {/* Edit mode */}
 
       {editing ? (
 
@@ -238,7 +305,9 @@ export default function PostCard({
                 key={item.value}
                 value={item.value}
               >
+
                 {item.name}
+
               </option>
 
             ))}
@@ -253,15 +322,21 @@ export default function PostCard({
               disabled={busy}
               onClick={() => setEditing(false)}
             >
+
               Cancel
+
             </button>
 
             <button
               type="submit"
               className="wv-primary-button"
-              disabled={busy || !form.content.trim()}
+              disabled={
+                busy || !form.content.trim()
+              }
             >
+
               {busy ? "Saving..." : "Save"}
+
             </button>
 
           </div>
@@ -273,7 +348,9 @@ export default function PostCard({
         <>
 
           <p className="wv-post-content">
+
             {post.content}
+
           </p>
 
           {post.imageUrl && !imageFailed && (
@@ -293,25 +370,33 @@ export default function PostCard({
 
       )}
 
+      {/* Experience reactions */}
+
+      <ReactionBar
+        key={`reaction-${post.id}`}
+        postId={post.id}
+      />
+
+      {/* Comment management */}
+
+      <CommentSection
+        key={`comment-${post.id}`}
+        postId={post.id}
+      />
+
+      {/* Bookmark functionality */}
+
       <div className="wv-post-actions">
 
-        <button disabled title="Coming next">
-          <Heart size={19} />
-          React
-        </button>
-
-        <button disabled title="Coming next">
-          <MessageCircle size={19} />
-          Comment
-        </button>
-
-        <button disabled title="Coming next">
-          <Bookmark size={19} />
-          Save
-        </button>
+        <BookmarkButton
+          key={`bookmark-${post.id}`}
+          postId={post.id}
+          onBookmarkChanged={onBookmarkChanged}
+        />
 
       </div>
 
     </article>
+
   );
 }

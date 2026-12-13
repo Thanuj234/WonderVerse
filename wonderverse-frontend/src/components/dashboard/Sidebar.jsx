@@ -1,17 +1,22 @@
-import { Link } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 
 import {
   Orbit,
-  Home,
+  House,
   Globe,
   Compass,
   Brain,
   Smile,
   Users,
   Palette,
-  Award,
-  Bookmark,
   UserCircle,
+  BookOpen,
+  Bookmark,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -19,81 +24,148 @@ import {
 import { useAuth } from "../../context/AuthContext";
 
 export const worlds = [
+
   {
     value: "EXPLORE",
     name: "Explore",
     icon: Globe,
     color: "#38BDF8",
-    description: "Discover cultures",
+    description: "Discover cultures and places",
   },
+
   {
     value: "ADVENTURE",
     name: "Adventure",
     icon: Compass,
     color: "#4ADE80",
-    description: "Experience life",
+    description: "Experience real-world quests",
   },
+
   {
     value: "CURIOSITY",
     name: "Curiosity",
     icon: Brain,
     color: "#A78BFA",
-    description: "Learn something new",
+    description: "Learn something fascinating",
   },
+
   {
     value: "JOY",
     name: "Joy",
     icon: Smile,
     color: "#FBBF24",
-    description: "Find your happiness",
+    description: "Play, smile and enjoy",
   },
+
   {
     value: "CONNECT",
     name: "Connect",
     icon: Users,
     color: "#2DD4BF",
-    description: "Meet new people",
+    description: "Build meaningful connections",
   },
+
   {
     value: "CREATIVE",
     name: "Creative",
     icon: Palette,
     color: "#F472B6",
-    description: "Express yourself",
+    description: "Express your imagination",
   },
 ];
 
 export default function Sidebar({
-  selectedWorld,
+  selectedWorld = "",
   onSelectWorld,
 }) {
 
   const { logout } = useAuth();
 
+  const location = useLocation();
+
+  const navigate = useNavigate();
+
+  const isHome = location.pathname === "/home";
+
+  const handleWorld = (world) => {
+
+    if (isHome && onSelectWorld) {
+
+      onSelectWorld(world);
+
+    } else {
+
+      navigate(
+
+        world
+
+          ? `/home?world=${world}`
+
+          : "/home"
+      );
+    }
+  };
+
+  const handleLogout = () => {
+
+    logout();
+
+    navigate("/login", {
+      replace: true,
+    });
+  };
+
   return (
 
     <aside className="wv-sidebar">
 
-      <Link to="/home" className="wv-brand">
-        <Orbit size={32} color="#A78BFA" />
+      {/* Brand */}
+
+      <Link
+        to="/home"
+        className="wv-brand"
+      >
+
+        <Orbit
+          size={30}
+          color="#A78BFA"
+        />
+
         <span>WonderVerse</span>
+
       </Link>
 
-      <p className="wv-nav-label">UNIVERSE</p>
+      {/* Main navigation */}
+
+      <div className="wv-nav-label">
+
+        MENU
+
+      </div>
 
       <button
+        type="button"
         className={`wv-nav-item ${
-          !selectedWorld ? "active" : ""
+          isHome && !selectedWorld
+            ? "active"
+            : ""
         }`}
-        onClick={() => onSelectWorld("")}
+        onClick={() => handleWorld("")}
       >
-        <Home size={20} />
-        Home
+
+        <House size={20} />
+
+        <span>Home</span>
+
       </button>
 
-      <p className="wv-nav-label">
+      {/* Six experience worlds */}
+
+      <div className="wv-nav-label">
+
         EXPERIENCE WORLDS
-      </p>
+
+      </div>
 
       {worlds.map((world) => {
 
@@ -102,74 +174,112 @@ export default function Sidebar({
         return (
 
           <button
+            type="button"
             key={world.value}
             className={`wv-nav-item ${
+              isHome &&
               selectedWorld === world.value
                 ? "active"
                 : ""
             }`}
             onClick={() =>
-              onSelectWorld(world.value)
+              handleWorld(world.value)
             }
           >
+
             <Icon
               size={20}
               color={world.color}
             />
 
-            {world.name}
+            <span>{world.name}</span>
+
           </button>
 
         );
       })}
 
-      <p className="wv-nav-label">
-        PERSONAL SPACE
-      </p>
+      {/* Personal navigation */}
 
-      <Link
+      <div className="wv-nav-label">
+
+        PERSONAL
+
+      </div>
+
+      <NavLink
         to="/profile"
-        className="wv-nav-item"
+        className={({ isActive }) =>
+          `wv-nav-item ${
+            isActive ? "active" : ""
+          }`
+        }
       >
+
         <UserCircle size={20} />
-        My Profile
-      </Link>
+
+        <span>My Profile</span>
+
+      </NavLink>
 
       <button
+        type="button"
         className="wv-nav-item"
         disabled
-        title="Coming in a future module"
+        title="Life Passport coming in Day 3"
       >
-        <Award size={20} />
-        Life Passport
+
+        <BookOpen size={20} />
+
+        <span>Life Passport</span>
+
       </button>
 
-      <button
-        className="wv-nav-item"
-        disabled
-        title="Coming soon"
+      {/* Working Saved navigation */}
+
+      <NavLink
+        to="/saved"
+        className={({ isActive }) =>
+          `wv-nav-item ${
+            isActive ? "active" : ""
+          }`
+        }
       >
+
         <Bookmark size={20} />
-        Saved
-      </button>
+
+        <span>Saved</span>
+
+      </NavLink>
 
       <button
+        type="button"
         className="wv-nav-item"
         disabled
-        title="Coming soon"
+        title="Settings coming soon"
       >
+
         <Settings size={20} />
-        Settings
+
+        <span>Settings</span>
+
       </button>
 
+      {/* Logout */}
+
       <button
+        type="button"
         className="wv-nav-item wv-logout"
-        onClick={logout}
+        onClick={handleLogout}
       >
+
         <LogOut size={20} />
-        Logout
+
+        <span>Logout</span>
+
       </button>
 
     </aside>
+
   );
 }
