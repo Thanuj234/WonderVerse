@@ -1,0 +1,433 @@
+.galaxy-page {
+  min-width: 0;
+  --galaxy-purple: #a78bfa;
+  --galaxy-border: #30354c;
+  --galaxy-muted: #94a3b8;
+}
+
+.galaxy-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a78bfa;
+  font-size: 13px;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.galaxy-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px;
+  border: 1px solid #a78bfa40;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    #30204c,
+    #1e2338,
+    #171b30
+  );
+}
+
+.galaxy-eyebrow {
+  color: #a78bfa;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.galaxy-hero h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(27px, 4vw, 38px);
+  margin: 12px 0;
+}
+
+.galaxy-hero p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.galaxy-hero-icon {
+  flex-shrink: 0;
+  color: #a78bfa;
+  animation: galaxy-orbit 25s linear infinite;
+}
+
+@keyframes galaxy-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Statistics */
+
+.galaxy-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.galaxy-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 10px;
+  border: 1px solid #30354c;
+  border-radius: 16px;
+  background: #1e2338;
+  text-align: center;
+}
+
+.galaxy-stats svg {
+  color: #a78bfa;
+}
+
+.galaxy-stats strong {
+  font-size: 25px;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.galaxy-stats span {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Graph panel */
+
+.galaxy-panel {
+  min-width: 0;
+}
+
+.galaxy-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.galaxy-panel-heading h2 {
+  font-size: 21px;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.galaxy-panel-heading p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 7px;
+  line-height: 1.6;
+}
+
+.galaxy-reset {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid #30354c;
+  border-radius: 9px;
+  color: #a78bfa;
+  padding: 8px 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Filters */
+
+.galaxy-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.galaxy-filters button,
+.galaxy-topic-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #171b30;
+  border: 1px solid #30354c;
+  border-radius: 9px;
+  color: #94a3b8;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.galaxy-filters button.active,
+.galaxy-topic-buttons button.active {
+  color: #f8fafc;
+  border-color: var(--filter-color, #a78bfa);
+  background: #7c3aed20;
+}
+
+.galaxy-color-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.galaxy-graph-wrapper {
+  overflow-x: auto;
+  border: 1px solid #a78bfa25;
+  border-radius: 18px;
+  background: #101323;
+}
+
+.galaxy-graph {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
+.galaxy-node {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.galaxy-node:hover circle {
+  stroke-width: 3px;
+}
+
+.galaxy-node:focus-visible {
+  outline: none;
+}
+
+.galaxy-node:focus-visible circle {
+  stroke: #ffffff;
+  stroke-width: 3px;
+}
+
+.galaxy-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.7;
+  margin-top: 14px;
+}
+
+.galaxy-topic-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+/* Selected topic */
+
+.galaxy-selected {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-color: #a78bfa40;
+}
+
+.galaxy-selected-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.galaxy-selected-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #a78bfa15;
+  border: 1px solid #a78bfa30;
+}
+
+.galaxy-selected h2 {
+  font-size: 22px;
+  font-family: "Space Grotesk", sans-serif;
+  margin-top: 6px;
+}
+
+.galaxy-selected > p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+.galaxy-reading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.galaxy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 11px 17px;
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #8b5cf6
+  );
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.galaxy-button:hover {
+  filter: brightness(1.12);
+}
+
+/* Related topics */
+
+.galaxy-related h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.galaxy-related h2 svg {
+  color: #a78bfa;
+}
+
+.galaxy-related > p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.galaxy-related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.galaxy-related-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  text-align: left;
+  background: #171b30;
+  border: 1px solid #30354c;
+  border-radius: 13px;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.galaxy-related-item:hover {
+  border-color: #a78bfa;
+  transform: translateX(3px);
+}
+
+.galaxy-related-icon {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #a78bfa10;
+  flex-shrink: 0;
+}
+
+.galaxy-related-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.galaxy-related-text small {
+  color: #a78bfa;
+  font-size: 10px;
+}
+
+.galaxy-related-text strong {
+  font-size: 13px;
+}
+
+.galaxy-related-text p {
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.galaxy-related-item > svg {
+  flex-shrink: 0;
+  color: #a78bfa;
+}
+
+.galaxy-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 15px;
+  color: #94a3b8;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+  .galaxy-hero {
+    padding: 22px;
+  }
+
+  .galaxy-hero-icon {
+    width: 50px;
+  }
+
+  .galaxy-stats {
+    gap: 8px;
+  }
+
+  .galaxy-stats span {
+    font-size: 10px;
+  }
+
+  .galaxy-panel-heading {
+    flex-wrap: wrap;
+  }
+
+  .galaxy-selected h2 {
+    font-size: 18px;
+  }
+
+  .galaxy-related-item {
+    gap: 10px;
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .galaxy-hero-icon {
+    animation: none;
+  }
+
+  .galaxy-node,
+  .galaxy-related-item {
+    transition: none;
+  }
+}

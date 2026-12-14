@@ -15,22 +15,28 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Landing from "./pages/Landing";
 
 import Login from "./pages/auth/Login";
-
 import Register from "./pages/auth/Register";
-
 import Onboarding from "./pages/auth/Onboarding";
 
 import Home from "./pages/Home";
-
 import Profile from "./pages/Profile";
-
 import Saved from "./pages/Saved";
 
 import Adventure from "./pages/Adventure";
 import LifePassport from "./pages/LifePassport";
-import ExploreWorld from "./pages/ExploreWorld";
 
+import ExploreWorld from "./pages/ExploreWorld";
 import CountryDetails from "./pages/CountryDetails";
+
+import CuriosityWorld from "./pages/CuriosityWorld";
+import TopicDetails from "./pages/TopicDetails";
+import KnowledgeGalaxy from "./pages/KnowledgeGalaxy";
+import CuriosityJournal from "./pages/CuriosityJournal";
+import KnowledgeQuiz from "./pages/KnowledgeQuiz";
+
+import JoyWorld from "./pages/JoyWorld";
+
+import ConnectWorld from "./pages/ConnectWorld";
 
 function GuestRoute({ children }) {
 
@@ -68,23 +74,95 @@ function GuestRoute({ children }) {
   return children;
 }
 
+const protectedPages = [
+
+  {
+    path: "/onboarding",
+    Component: Onboarding,
+  },
+
+  {
+    path: "/home",
+    Component: Home,
+  },
+
+  {
+    path: "/profile",
+    Component: Profile,
+  },
+
+  {
+    path: "/profile/:username",
+    Component: Profile,
+  },
+
+  {
+    path: "/saved",
+    Component: Saved,
+  },
+
+  {
+    path: "/adventure",
+    Component: Adventure,
+  },
+
+  {
+    path: "/passport",
+    Component: LifePassport,
+  },
+
+  {
+    path: "/explore",
+    Component: ExploreWorld,
+  },
+
+  {
+    path: "/explore/:countryCode",
+    Component: CountryDetails,
+  },
+
+  {
+    path: "/curiosity",
+    Component: CuriosityWorld,
+  },
+
+  {
+    path: "/curiosity/galaxy",
+    Component: KnowledgeGalaxy,
+  },
+
+  {
+    path: "/curiosity/journal",
+    Component: CuriosityJournal,
+  },
+
+  {
+    path: "/curiosity/quiz",
+    Component: KnowledgeQuiz,
+  },
+
+  {
+    path: "/curiosity/:slug",
+    Component: TopicDetails,
+  },
+
+  {
+    path: "/joy",
+    Component: JoyWorld,
+  },
+
+  {
+    path: "/connect",
+    Component: ConnectWorld,
+  },
+
+];
+
 export default function App() {
 
   return (
 
     <MotionConfig reducedMotion="user">
-
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          style: {
-            background: "#1E2338",
-            color: "#F8FAFC",
-            border: "1px solid #30354C",
-            borderRadius: "12px",
-          },
-        }}
-      />
 
       <Routes>
 
@@ -111,95 +189,41 @@ export default function App() {
           }
         />
 
-        <Route
-          path="/onboarding"
-          element={
-            <ProtectedRoute>
-              <Onboarding />
-            </ProtectedRoute>
-          }
-        />
+        {protectedPages.map(
+          ({ path, Component }) => (
 
-        <Route
-          path="/home"
-          element={
-            <ProtectedRoute>
-              <Home />
-            </ProtectedRoute>
-          }
-        />
+            <Route
+              key={path}
+              path={path}
+              element={
+                <ProtectedRoute>
+                  <Component />
+                </ProtectedRoute>
+              }
+            />
 
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/profile/:username"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/saved"
-          element={
-            <ProtectedRoute>
-              <Saved />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/adventure"
-          element={
-            <ProtectedRoute>
-              <Adventure />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-  path="/passport"
-  element={
-    <ProtectedRoute>
-      <LifePassport />
-    </ProtectedRoute>
-  }
-/>
-<Route
-  path="/explore"
-  element={
-    <ProtectedRoute>
-      <ExploreWorld />
-    </ProtectedRoute>
-  }
-/>
-
-<Route
-  path="/explore/:countryCode"
-  element={
-    <ProtectedRoute>
-      <CountryDetails />
-    </ProtectedRoute>
-  }
-/>
+          )
+        )}
 
         <Route
           path="*"
-          element={
-            <Navigate to="/" replace />
-          }
+          element={<Navigate to="/" replace />}
         />
 
       </Routes>
 
-    </MotionConfig>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            background: "#1E2338",
+            color: "#F8FAFC",
+            border: "1px solid #30354C",
+            borderRadius: "12px",
+          },
+        }}
+      />
 
+    </MotionConfig>
   );
 }

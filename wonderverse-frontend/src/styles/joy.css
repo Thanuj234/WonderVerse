@@ -1,0 +1,431 @@
+.joy-page {
+  min-width: 0;
+}
+
+.joy-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 32px;
+  border: 1px solid #fbbf2445;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    #49352b,
+    #30263b,
+    #171b30
+  );
+}
+
+.joy-eyebrow {
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.joy-hero h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 5vw, 42px);
+  margin: 12px 0;
+}
+
+.joy-hero p {
+  color: #d4cbdc;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 430px;
+  margin-bottom: 20px;
+}
+
+.joy-hero-art {
+  position: relative;
+  color: #fbbf24;
+  flex-shrink: 0;
+  animation: joy-float 4s ease-in-out infinite;
+}
+
+.joy-hero-sparkle {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  color: #fde68a;
+}
+
+@keyframes joy-float {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* Buttons */
+
+.joy-primary,
+.joy-completed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.joy-primary {
+  background: linear-gradient(
+    135deg,
+    #fbbf24,
+    #f59e0b
+  );
+  color: #241b0c;
+  border: none;
+}
+
+.joy-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.joy-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.joy-completed {
+  background: #4ade8015;
+  color: #4ade80;
+  border: 1px solid #4ade8040;
+  cursor: default;
+}
+
+/* Statistics */
+
+.joy-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.joy-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 10px;
+  background: #1e2338;
+  border: 1px solid #30354c;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.joy-stats svg {
+  color: #fbbf24;
+}
+
+.joy-stats strong {
+  font-size: 28px;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.joy-stats span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* Mood selector */
+
+#mood-booster {
+  scroll-margin-top: 100px;
+}
+
+.joy-mood-panel h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.joy-muted {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.joy-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.joy-mood-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 10px;
+  background: #171b30;
+  color: #f8fafc;
+  border: 1px solid #30354c;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.joy-mood-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--mood-color);
+}
+
+.joy-mood-card.selected {
+  border-color: var(--mood-color);
+  background: color-mix(
+    in srgb,
+    var(--mood-color) 14%,
+    #171b30
+  );
+}
+
+.joy-mood-card:disabled {
+  cursor: not-allowed;
+}
+
+.joy-emoji {
+  font-size: 36px;
+}
+
+.joy-mood-card strong {
+  font-size: 13px;
+}
+
+.joy-generate {
+  width: 100%;
+}
+
+/* Section headings */
+
+.joy-section-heading {
+  margin-bottom: 18px;
+}
+
+.joy-section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+}
+
+.joy-section-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 7px;
+  line-height: 1.7;
+}
+
+/* Activities */
+
+.joy-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.joy-activity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #1e2338;
+  border: 1px solid #30354c;
+}
+
+.joy-activity-icon {
+  display: grid;
+  place-items: center;
+  width: 57px;
+  height: 57px;
+  background: #fbbf2415;
+  color: #fbbf24;
+  border-radius: 15px;
+}
+
+.joy-activity-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 19px;
+}
+
+.joy-activity-card p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.joy-activity-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.joy-activity-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.joy-activity-meta .joy-xp,
+.joy-xp {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.joy-activity-card button {
+  width: 100%;
+}
+
+/* Other features */
+
+.joy-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.joy-feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: #1e2338;
+  border: 1px solid #30354c;
+  border-radius: 16px;
+}
+
+.joy-feature-card h3 {
+  font-size: 15px;
+}
+
+.joy-feature-card p {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.joy-feature-card small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: auto;
+}
+
+/* History */
+
+.joy-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.joy-history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #171b30;
+  border: 1px solid #30354c;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.joy-history-icon {
+  color: #fbbf24;
+}
+
+.joy-history-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.joy-history-info small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.joy-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 15px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+
+  .joy-hero {
+    padding: 22px;
+  }
+
+  .joy-hero-art > svg:first-child {
+    width: 55px;
+  }
+
+  .joy-activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .joy-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .joy-mood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .joy-hero-art {
+    display: none;
+  }
+
+  .joy-stats strong {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .joy-hero-art {
+    animation: none;
+  }
+
+  .joy-page * {
+    transition: none !important;
+  }
+
+  .joy-mood-card:hover {
+    transform: none;
+  }
+}
