@@ -5,7 +5,11 @@ import {
   useCallback,
 } from "react";
 
-import { Link } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useSearchParams,
+} from "react-router-dom";
 
 import { motion } from "framer-motion";
 
@@ -215,7 +219,40 @@ function EmptyState({ icon: Icon, title, description }) {
 
 export default function ConnectWorld() {
 
-  const [tab, setTab] = useState("DISCOVER");
+  const location = useLocation();
+
+const [searchParams, setSearchParams] =
+  useSearchParams();
+
+const requestedTab = searchParams.get("tab");
+
+const validTabs = [
+  "DISCOVER",
+  "REQUESTS",
+  "FRIENDS",
+  "MESSAGES",
+];
+
+const tab = validTabs.includes(requestedTab)
+  ? requestedTab
+  : location.pathname === "/messages"
+    ? "MESSAGES"
+    : "DISCOVER";
+
+const setTab = nextTab => {
+
+  setSearchParams(
+    previous => {
+
+      const params = new URLSearchParams(previous);
+
+      params.set("tab", nextTab);
+
+      return params;
+    },
+    { replace: true }
+  );
+};
 
   const [people, setPeople] = useState([]);
 
@@ -282,10 +319,10 @@ export default function ConnectWorld() {
   );
 
   const unread = friends.reduce(
-    (total, item) =>
-      total + item.unreadMessages,
-    0
-  );
+  (total, item) =>
+    total + (Number(item.unreadMessages) || 0),
+  0
+);
 
   // LOAD CONNECTIONS
 

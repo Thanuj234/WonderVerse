@@ -2,7 +2,6 @@ package com.wonderverse.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import org.springframework.http.HttpMethod;
 
 import org.springframework.security.authentication
@@ -44,22 +43,17 @@ public class SecurityConfig {
     private final CustomUserDetailsService userDetailsService;
 
     public SecurityConfig(
-
             JwtAuthenticationFilter jwtFilter,
-
             CustomUserDetailsService userDetailsService) {
 
         this.jwtFilter = jwtFilter;
-
         this.userDetailsService = userDetailsService;
-
     }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
 
         return new BCryptPasswordEncoder();
-
     }
 
     @Bean
@@ -71,23 +65,20 @@ public class SecurityConfig {
         provider.setPasswordEncoder(passwordEncoder());
 
         return provider;
-
     }
 
     @Bean
     public AuthenticationManager authenticationManager(
-
             AuthenticationConfiguration configuration
-
     ) throws Exception {
 
         return configuration.getAuthenticationManager();
-
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http
+    ) throws Exception {
 
         http
 
@@ -100,11 +91,9 @@ public class SecurityConfig {
             .httpBasic(basic -> basic.disable())
 
             .sessionManagement(session -> session
-
                 .sessionCreationPolicy(
                     SessionCreationPolicy.STATELESS
                 )
-
             )
 
             .exceptionHandling(exception -> exception
@@ -121,7 +110,6 @@ public class SecurityConfig {
                         response.getWriter().write(
                             "{\"message\":\"Unauthorized\"}"
                         );
-
                     }
                 )
 
@@ -137,10 +125,8 @@ public class SecurityConfig {
                         response.getWriter().write(
                             "{\"message\":\"Access denied\"}"
                         );
-
                     }
                 )
-
             )
 
             .authorizeHttpRequests(auth -> auth
@@ -153,17 +139,31 @@ public class SecurityConfig {
                     HttpMethod.GET, "/api/health"
                 ).permitAll()
 
+                // Allow browsers to display public images
+                .requestMatchers(
+                    HttpMethod.GET, "/media/**"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.HEAD, "/media/**"
+                ).permitAll()
+
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/register",
                     "/api/auth/login"
                 ).permitAll()
 
+                // Only authenticated users can upload
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/media/upload"
+                ).authenticated()
+
                 .requestMatchers("/api/admin/**")
                     .hasRole("ADMIN")
 
                 .anyRequest().authenticated()
-
             )
 
             .authenticationProvider(
@@ -171,14 +171,10 @@ public class SecurityConfig {
             )
 
             .addFilterBefore(
-
                 jwtFilter,
-
                 UsernamePasswordAuthenticationFilter.class
-
             );
 
         return http.build();
-
     }
 }

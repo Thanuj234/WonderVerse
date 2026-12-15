@@ -1,6 +1,6 @@
 package com.wonderverse.service;
 
-import java.net.URI;
+import com.wonderverse.util.ImageUrlValidator;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -241,31 +241,10 @@ public class PostService {
 
     // Validate image URL
 
-    private void validateImageUrl(String imageUrl) {
+   private void validateImageUrl(String imageUrl) {
 
-        if (imageUrl == null || imageUrl.isBlank()) {
-            return;
-        }
-
-        try {
-
-            URI uri = URI.create(imageUrl.trim());
-
-            if (!"https".equalsIgnoreCase(uri.getScheme())
-                    || uri.getHost() == null
-                    || uri.getUserInfo() != null) {
-
-                throw new IllegalArgumentException();
-            }
-
-        } catch (IllegalArgumentException exception) {
-
-            throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Image must use a valid HTTPS URL"
-            );
-        }
-    }
+    ImageUrlValidator.validate(imageUrl);
+}
 
     // Convert entity into safe DTO
 

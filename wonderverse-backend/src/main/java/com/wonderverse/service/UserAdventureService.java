@@ -1,6 +1,6 @@
 package com.wonderverse.service;
 
-import java.net.URI;
+import com.wonderverse.util.ImageUrlValidator;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -348,37 +348,10 @@ public class UserAdventureService {
 
     // Validate optional HTTPS image URL
 
-    private String validateImageUrl(String value) {
+   private String validateImageUrl(String value) {
 
-        if (value == null || value.isBlank()) {
-
-            return null;
-        }
-
-        try {
-
-            URI uri = URI.create(value.trim());
-
-            if (!"https".equalsIgnoreCase(
-                    uri.getScheme()
-                )
-                || uri.getHost() == null
-                || uri.getUserInfo() != null) {
-
-                throw new IllegalArgumentException();
-            }
-
-            return value.trim();
-
-        } catch (IllegalArgumentException exception) {
-
-            throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Image must use a valid HTTPS URL"
-            );
-        }
-    }
-
+    return ImageUrlValidator.validate(value);
+}
     // Convert entity into response DTO
 
     private UserAdventureResponse mapToResponse(

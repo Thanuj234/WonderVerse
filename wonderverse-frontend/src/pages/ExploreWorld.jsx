@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
 
-import { useNavigate } from "react-router-dom";
-
-import { motion } from "framer-motion";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
   Globe,
-  Search,
   Compass,
-  Map,
-  Sparkles,
+  Heart,
+  BookOpen,
+  Search,
   LoaderCircle,
-  RefreshCw,
+  Map,
 } from "lucide-react";
 
 import Sidebar from "../components/dashboard/Sidebar";
@@ -19,141 +17,216 @@ import Topbar from "../components/dashboard/Topbar";
 import RightSidebar from "../components/dashboard/RightSidebar";
 
 import CountryCard from "../components/explore/CountryCard";
+import DestinationCard from "../components/explore/DestinationCard";
+import CulturalStoryCard from "../components/explore/CulturalStoryCard";
+
+import { getCountries } from "../api/exploreApi";
 
 import {
-  getCountries,
-  getContinents,
-} from "../api/exploreApi";
+  getDestinations,
+  getCulturalStories,
+  getExploreStats,
+} from "../api/exploreExpansionApi";
 
 import "../styles/explore.css";
+import "../styles/exploreExpansion.css";
+
+const tabs = [
+  { value: "countries", label: "Countries", icon: Globe },
+  { value: "destinations", label: "Destinations", icon: Compass },
+  { value: "stories", label: "Cultural stories", icon: BookOpen },
+];
+
+const categories = [
+  "ALL",
+  "HISTORICAL",
+  "NATURE",
+  "BEACH",
+  "MOUNTAIN",
+  "CITY",
+  "CULTURAL",
+  "HIDDEN_GEM",
+  "WILDLIFE",
+];
 
 export default function ExploreWorld() {
 
-  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+
+  const requestedTab = params.get("tab");
+
+  const tab = tabs.some(item => item.value === requestedTab)
+    ? requestedTab
+    : "countries";
+
+  const countryCode = params.get("countryCode") || "ALL";
 
   const [countries, setCountries] = useState([]);
 
-  const [continents, setContinents] = useState([]);
+  const [destinations, setDestinations] = useState([]);
 
-  const [selectedContinent, setSelectedContinent] =
-    useState("ALL");
+  const [stories, setStories] = useState([]);
+
+  const [stats, setStats] = useState(null);
 
   const [keyword, setKeyword] = useState("");
+
+  const [continent, setContinent] = useState("ALL");
+
+  const [category, setCategory] = useState("ALL");
 
   const [loading, setLoading] = useState(true);
 
   const [error, setError] = useState("");
 
-  const [continentError, setContinentError] =
-    useState("");
-
-  const [reloadKey, setReloadKey] = useState(0);
-
-  // Load continent filters
-
-  useEffect(() => {
-
-    let active = true;
-
-    getContinents()
-
-      .then(data => {
-
-        if (active) {
-
-          setContinents(data);
-
-          setContinentError("");
-        }
-      })
-
-      .catch(() => {
-
-        if (active) {
-
-          setContinentError(
-            "Continent filters could not be loaded."
-          );
-        }
-      });
-
-    return () => {
-
-      active = false;
-    };
-
-  }, [reloadKey]);
-
-  // Load countries with search and filter
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
 
     let active = true;
 
     setLoading(true);
-
     setError("");
 
-    const timer = setTimeout(async () => {
+    Promise.all([
+      getCountries("ALL", ""),
+      getDestinations(),
+      getCulturalStories(),
+      getExploreStats(),
+    ])
 
-      try {
+      .then(([countryData, places, storyData, counts]) => {
 
-        const data = await getCountries(
-          selectedContinent,
-          keyword
-        );
+        if (!active) return;
 
-        if (active) {
+        setCountries(countryData);
+        setDestinations(places);
+        setStories(storyData);
+        setStats(counts);
+      })
 
-          setCountries(data);
-        }
-
-      } catch (error) {
+      .catch(error => {
 
         if (active) {
 
           setError(
-
             error.response?.data?.message ||
-
-            "Unable to load countries"
+            "Unable to load Explore World."
           );
         }
+      })
 
-      } finally {
+      .finally(() => {
 
-        if (active) {
-
-          setLoading(false);
-        }
-      }
-
-    }, 300);
+        if (active) setLoading(false);
+      });
 
     return () => {
-
       active = false;
-
-      clearTimeout(timer);
     };
 
-  }, [selectedContinent, keyword, reloadKey]);
+  }, [reload]);
 
-  const resetFilters = () => {
+  const continents = [
+    ...new Set(countries.map(item => item.continent)),
+  ].sort();
 
-    setSelectedContinent("ALL");
+  const search = keyword.trim().toLowerCase();
+
+  const matches = (...values) =>
+    values.some(value =>
+      String(value || "").toLowerCase().includes(search)
+    );
+
+  const filteredCountries = countries.filter(item =>
+
+    (continent === "ALL" || item.continent === continent) &&
+
+    matches(
+      item.name,
+      item.capital,
+      item.tagline
+    )
+  );
+
+  const filteredDestinations = destinations.filter(item =>
+
+    (countryCode === "ALL" || item.countryCode === countryCode) &&
+
+    (category === "ALL" || item.category === category) &&
+
+    matches(
+      item.name,
+      item.countryName,
+      item.location,
+      item.description
+    )
+  );
+
+  const filteredStories = stories.filter(item =>
+
+    (countryCode === "ALL" || item.countryCode === countryCode) &&
+
+    matches(
+      item.title,
+      item.countryName,
+      item.summary
+    )
+  );
+
+  const changeTab = value => {
 
     setKeyword("");
+    setCategory("ALL");
+    setContinent("ALL");
+
+    setParams({ tab: value });
   };
+
+  const changeCountry = value => {
+
+    const next = new URLSearchParams(params);
+
+    next.set("tab", tab);
+
+    if (value === "ALL") {
+      next.delete("countryCode");
+    } else {
+      next.set("countryCode", value);
+    }
+
+    setParams(next);
+  };
+
+  const handleFavoriteChanged = result => {
+
+    setDestinations(previous =>
+      previous.map(item =>
+        item.id === result.destinationId
+          ? { ...item, favorite: result.favorite }
+          : item
+      )
+    );
+
+    setStats(previous =>
+      previous
+        ? { ...previous, favorites: result.totalFavorites }
+        : previous
+    );
+  };
+
+  const count =
+    tab === "countries"
+      ? filteredCountries.length
+      : tab === "destinations"
+      ? filteredDestinations.length
+      : filteredStories.length;
 
   return (
 
     <div className="wv-dashboard">
 
-      <Sidebar
-        selectedWorld="EXPLORE"
-        onSelectWorld={() => navigate("/home")}
-      />
+      <Sidebar />
 
       <div className="wv-main-layout">
 
@@ -161,36 +234,30 @@ export default function ExploreWorld() {
 
         <div className="wv-dashboard-content">
 
-          <main className="wv-feed explore-page">
+          <main className="wv-feed explore-page ex-expanded">
 
-            {/* Explore hero */}
-
-            <motion.section
-              className="explore-hero"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
+            <section className="explore-hero">
 
               <Globe
                 className="explore-hero-decoration"
-                size={230}
+                size={240}
               />
 
               <div className="explore-eyebrow">
 
-                <Globe size={17} />
+                <Globe size={18} />
 
                 EXPLORE WORLD
 
               </div>
 
-              <h1>Beyond your borders.</h1>
+              <h1>Every place has a story.</h1>
 
               <p>
 
-                Discover extraordinary places,
-                experience different cultures and
-                see the world through new perspectives.
+                Discover extraordinary destinations,
+                experience new cultures and create
+                your own travel wishlist.
 
               </p>
 
@@ -198,9 +265,19 @@ export default function ExploreWorld() {
 
                 <div>
 
+                  <Globe size={22} />
+
+                  <strong>{stats?.countries ?? "—"}</strong>
+
+                  <span>Countries</span>
+
+                </div>
+
+                <div>
+
                   <Compass size={22} />
 
-                  <strong>8</strong>
+                  <strong>{stats?.destinations ?? "—"}</strong>
 
                   <span>Destinations</span>
 
@@ -210,27 +287,63 @@ export default function ExploreWorld() {
 
                   <Map size={22} />
 
-                  <strong>{continents.length}</strong>
+                  <strong>{stats?.continents ?? "—"}</strong>
 
                   <span>Continents</span>
 
                 </div>
 
-                <div>
+              </div>
 
-                  <Sparkles size={22} />
+              <div className="ex-hero-actions">
 
-                  <strong>∞</strong>
+                <Link to="/explore/favorites">
 
-                  <span>Curiosity</span>
+                  <Heart size={18} />
 
-                </div>
+                  My favourites ({stats?.favorites ?? "—"})
+
+                </Link>
+
+                <Link to="/passport">
+
+                  <BookOpen size={18} />
+
+                  Life Passport
+
+                </Link>
 
               </div>
 
-            </motion.section>
+            </section>
 
-            {/* Search */}
+            <div className="ex-tabs">
+
+              {tabs.map(item => {
+
+                const Icon = item.icon;
+
+                return (
+
+                  <button
+                    key={item.value}
+                    type="button"
+                    className={
+                      tab === item.value ? "active" : ""
+                    }
+                    onClick={() => changeTab(item.value)}
+                  >
+
+                    <Icon size={17} />
+
+                    {item.label}
+
+                  </button>
+
+                );
+              })}
+
+            </div>
 
             <section className="wv-panel explore-search-panel">
 
@@ -240,100 +353,102 @@ export default function ExploreWorld() {
 
                 <input
                   type="search"
-                  placeholder="Search your next destination..."
                   value={keyword}
                   onChange={event =>
                     setKeyword(event.target.value)
                   }
-                  maxLength={100}
+                  placeholder={`Search ${tab}...`}
                 />
 
               </div>
 
-              <div className="explore-filters">
+              {tab === "countries" ? (
 
-                {["ALL", ...continents].map(continent => (
+                <div className="explore-filters">
 
-                  <button
-                    key={continent}
-                    type="button"
-                    className={
-                      selectedContinent === continent
-                        ? "active"
-                        : ""
-                    }
-                    onClick={() =>
-                      setSelectedContinent(continent)
+                  {["ALL", ...continents].map(item => (
+
+                    <button
+                      key={item}
+                      type="button"
+                      className={continent === item ? "active" : ""}
+                      onClick={() => setContinent(item)}
+                    >
+
+                      {item === "ALL" ? "All continents" : item}
+
+                    </button>
+
+                  ))}
+
+                </div>
+
+              ) : (
+
+                <div className="ex-select-filters">
+
+                  <select
+                    value={countryCode}
+                    onChange={event =>
+                      changeCountry(event.target.value)
                     }
                   >
 
-                    {continent === "ALL"
-                      ? "All Countries"
-                      : continent}
+                    <option value="ALL">All countries</option>
 
-                  </button>
+                    {countries.map(item => (
 
-                ))}
+                      <option
+                        key={item.id}
+                        value={item.countryCode}
+                      >
 
-              </div>
+                        {item.name}
 
-              {continentError && (
+                      </option>
 
-                <p className="explore-notice">
+                    ))}
 
-                  {continentError}
+                  </select>
 
-                </p>
+                  {tab === "destinations" && (
+
+                    <select
+                      value={category}
+                      onChange={event =>
+                        setCategory(event.target.value)
+                      }
+                    >
+
+                      {categories.map(item => (
+
+                        <option key={item} value={item}>
+
+                          {item === "ALL"
+                            ? "All categories"
+                            : item.replaceAll("_", " ")}
+
+                        </option>
+
+                      ))}
+
+                    </select>
+
+                  )}
+
+                </div>
 
               )}
 
             </section>
 
-            {/* Country results */}
-
-            <div className="explore-section-heading">
-
-              <div>
-
-                <h2>Discover Countries</h2>
-
-                <p>
-
-                  Choose your next cultural journey.
-
-                </p>
-
-              </div>
-
-              <button
-                type="button"
-                className="wv-icon-button"
-                aria-label="Refresh countries"
-                disabled={loading}
-                onClick={() =>
-                  setReloadKey(value => value + 1)
-                }
-              >
-
-                <RefreshCw
-                  size={19}
-                  className={loading ? "spin" : ""}
-                />
-
-              </button>
-
-            </div>
-
             {loading ? (
 
               <div className="wv-panel explore-empty">
 
-                <LoaderCircle
-                  size={35}
-                  className="spin"
-                />
+                <LoaderCircle className="spin" size={32} />
 
-                <p>Discovering destinations...</p>
+                <p>Discovering your world...</p>
 
               </div>
 
@@ -341,41 +456,14 @@ export default function ExploreWorld() {
 
               <div className="wv-panel explore-empty">
 
-                <Globe size={40} />
-
                 <h3>{error}</h3>
 
                 <button
-                  type="button"
                   className="explore-button"
-                  onClick={() =>
-                    setReloadKey(value => value + 1)
-                  }
+                  onClick={() => setReload(value => value + 1)}
                 >
 
-                  Try Again
-
-                </button>
-
-              </div>
-
-            ) : countries.length === 0 ? (
-
-              <div className="wv-panel explore-empty">
-
-                <Search size={40} />
-
-                <h3>No countries found</h3>
-
-                <p>Try another search or continent.</p>
-
-                <button
-                  type="button"
-                  className="explore-button"
-                  onClick={resetFilters}
-                >
-
-                  Reset Filters
+                  Try again
 
                 </button>
 
@@ -385,40 +473,95 @@ export default function ExploreWorld() {
 
               <>
 
-                <p className="explore-result-count">
+                <div className="explore-section-heading">
 
-                  {countries.length} destinations found
+                  <div>
 
-                </p>
+                    <h2>
 
-                <div className="explore-country-grid">
+                      {tab === "countries"
+                        ? "Discover countries"
+                        : tab === "destinations"
+                        ? "Extraordinary places"
+                        : "Stories from around the world"}
 
-                  {countries.map(country => (
+                    </h2>
 
-                    <CountryCard
-                      key={country.id}
-                      country={country}
-                    />
+                    <p>{count} results found</p>
 
-                  ))}
+                  </div>
 
                 </div>
+
+                {count === 0 && (
+
+                  <div className="wv-panel explore-empty">
+
+                    <Search size={36} />
+
+                    <h3>No results found</h3>
+
+                    <p>Try a different search or filter.</p>
+
+                  </div>
+
+                )}
+
+                {tab === "countries" && (
+
+                  <div className="explore-country-grid">
+
+                    {filteredCountries.map(item => (
+
+                      <CountryCard
+                        key={item.id}
+                        country={item}
+                      />
+
+                    ))}
+
+                  </div>
+
+                )}
+
+                {tab === "destinations" && (
+
+                  <div className="ex-destination-grid">
+
+                    {filteredDestinations.map(item => (
+
+                      <DestinationCard
+                        key={item.id}
+                        destination={item}
+                        onFavoriteChanged={handleFavoriteChanged}
+                      />
+
+                    ))}
+
+                  </div>
+
+                )}
+
+                {tab === "stories" && (
+
+                  <div className="ex-story-grid">
+
+                    {filteredStories.map(item => (
+
+                      <CulturalStoryCard
+                        key={item.id}
+                        story={item}
+                      />
+
+                    ))}
+
+                  </div>
+
+                )}
 
               </>
 
             )}
-
-            <div className="explore-bottom">
-
-              <Globe size={25} />
-
-              <p>
-
-                Every culture has a story worth discovering.
-
-              </p>
-
-            </div>
 
           </main>
 

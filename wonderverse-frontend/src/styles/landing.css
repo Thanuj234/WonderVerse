@@ -1,0 +1,1753 @@
+/* ========================================
+   WONDERVERSE LANDING PAGE
+======================================== */
+
+.lp-page {
+  min-height: 100vh;
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      ellipse at 8% 0%,
+      rgba(124, 58, 237, 0.20),
+      transparent 650px
+    ),
+    radial-gradient(
+      ellipse at 95% 0%,
+      rgba(45, 212, 191, 0.12),
+      transparent 650px
+    ),
+    var(--background);
+}
+
+:root[data-theme="light"] .lp-page {
+  background:
+    radial-gradient(
+      ellipse at 8% 0%,
+      rgba(124, 58, 237, 0.07),
+      transparent 650px
+    ),
+    radial-gradient(
+      ellipse at 95% 0%,
+      rgba(45, 212, 191, 0.09),
+      transparent 650px
+    ),
+    var(--background);
+}
+
+.lp-container {
+  width: min(1200px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.lp-page p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.lp-page h2 {
+  font-size: clamp(28px, 3vw, 39px);
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+  margin-bottom: 18px;
+}
+
+.lp-page h3 {
+  line-height: 1.4;
+}
+
+.lp-section {
+  padding-block: 65px;
+}
+
+.lp-section[id] {
+  scroll-margin-top: 85px;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: var(--nav-background);
+  backdrop-filter: blur(22px);
+
+  border-bottom: 1px solid var(--border);
+}
+
+.lp-nav {
+  min-height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lp-planet-logo {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+}
+
+.lp-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.lp-nav-links a,
+.lp-sign-in {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.lp-nav-links a:hover,
+.lp-sign-in:hover {
+  color: var(--text);
+}
+
+.lp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lp-theme-button,
+.lp-menu-button {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.lp-theme-button:hover {
+  color: var(--lavender);
+  border-color: var(--lavender);
+}
+
+.lp-menu-button {
+  display: none;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.lp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  padding: 14px 24px;
+
+  border: 1px solid transparent;
+  border-radius: 50px;
+
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.lp-button:hover {
+  transform: translateY(-3px);
+}
+
+.lp-button-gradient {
+  background: var(--button-gradient);
+  color: white;
+
+  box-shadow: 0 8px 24px
+    rgba(124, 58, 237, 0.20);
+}
+
+.lp-button-main {
+  background: var(--text);
+  color: var(--background);
+}
+
+.lp-button-outline {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.lp-button-outline:hover {
+  border-color: var(--lavender);
+}
+
+.lp-nav .lp-button {
+  padding: 10px 20px;
+}
+
+.lp-demo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+  padding: 12px 6px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--lavender);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ========================================
+   HERO
+======================================== */
+
+.lp-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+
+  gap: 35px;
+
+  min-height: 690px;
+  padding-block: 85px;
+}
+
+.lp-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 30px;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--lavender) 20%,
+      transparent
+    );
+
+  background: var(--purple-soft);
+  color: var(--lavender);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lp-hero h1 {
+  font-size: clamp(40px, 4.6vw, 65px);
+  line-height: 1.06;
+  letter-spacing: -2.8px;
+
+  margin: 25px 0;
+}
+
+.lp-hero-description {
+  max-width: 620px;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+.lp-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.lp-hero-promises {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 16px;
+  margin-top: 38px;
+}
+
+.lp-hero-promises span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lp-hero-promises svg {
+  color: var(--teal);
+}
+
+
+/* ========================================
+   HERO ORBIT AND FLOATING CARDS
+======================================== */
+
+.lp-hero-visual {
+  position: relative;
+  height: 460px;
+  isolation: isolate;
+}
+
+.lp-hero-visual::before {
+  content: "";
+
+  position: absolute;
+  inset: 12%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.20),
+    transparent 70%
+  );
+
+  z-index: -1;
+}
+
+.lp-orbit-ring {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.lp-ring-one {
+  width: 90%;
+  aspect-ratio: 1;
+}
+
+.lp-ring-two {
+  width: 76%;
+  aspect-ratio: 1;
+
+  border-color: rgba(45, 212, 191, 0.13);
+}
+
+.lp-ring-three {
+  width: 58%;
+  aspect-ratio: 1;
+
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.lp-central-planet {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 150px;
+
+  transform: translate(-50%, -50%);
+}
+
+.lp-planet-large {
+  width: 100%;
+  animation: lp-planet-rotate 35s linear infinite;
+}
+
+.lp-floating-card {
+  position: absolute;
+
+  overflow: hidden;
+
+  border-radius: 17px;
+  border: 1px solid var(--border);
+
+  background: var(--surface);
+  box-shadow: var(--shadow);
+
+  transition: border-color 0.25s;
+}
+
+.lp-floating-card:hover {
+  border-color: var(--lavender);
+}
+
+.lp-floating-card img,
+.lp-floating-card .lp-image-fallback {
+  display: block;
+
+  width: 100%;
+  height: 140px;
+
+  object-fit: cover;
+}
+
+.lp-floating-card > div:last-child {
+  padding: 13px;
+}
+
+.lp-floating-card small {
+  display: block;
+
+  color: var(--muted);
+  font-size: 11px;
+
+  margin-bottom: 8px;
+}
+
+.lp-floating-card strong {
+  display: block;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lp-floating-japan {
+  top: 3%;
+  left: 3%;
+
+  width: 57%;
+
+  animation: lp-float 6s ease-in-out infinite;
+}
+
+.lp-floating-space {
+  right: 0;
+  bottom: 0;
+
+  width: 53%;
+
+  animation: lp-float 7s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.lp-floating-space img {
+  height: 115px;
+}
+
+.lp-floating-quest {
+  position: absolute;
+
+  bottom: 15%;
+  left: 5%;
+
+  max-width: 90%;
+
+  padding: 12px 15px;
+
+  border-radius: 16px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+
+  background: var(--surface);
+
+  box-shadow: var(--shadow);
+
+  animation: lp-float 5s ease-in-out infinite;
+  animation-delay: -1s;
+}
+
+.lp-floating-quest small {
+  display: block;
+
+  color: var(--gold);
+
+  font-size: 10px;
+  letter-spacing: 1.5px;
+
+  margin-bottom: 5px;
+}
+
+.lp-floating-quest strong {
+  display: block;
+  font-size: 12px;
+}
+
+@keyframes lp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes lp-planet-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.lp-eyebrow {
+  display: block;
+
+  color: var(--lavender);
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.8px;
+
+  margin-bottom: 16px;
+}
+
+.lp-teal {
+  color: var(--teal);
+}
+
+.lp-gold {
+  color: var(--gold);
+}
+
+.lp-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  margin-bottom: 38px;
+}
+
+.lp-section-heading h2 {
+  margin-bottom: 0;
+}
+
+.lp-section-heading > p {
+  max-width: 420px;
+  font-size: 14px;
+  margin: 0;
+}
+
+.lp-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--muted);
+  font-size: 14px;
+
+  flex-shrink: 0;
+}
+
+.lp-section-link:hover {
+  color: var(--lavender);
+}
+
+
+/* ========================================
+   SIX WORLD CARDS
+======================================== */
+
+.lp-world-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.lp-world-card {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 275px;
+
+  padding: 27px;
+
+  border: 1px solid var(--border);
+  border-radius: 25px;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(
+        in srgb,
+        var(--accent) 12%,
+        transparent
+      ),
+      transparent 60%
+    ),
+    var(--surface);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lp-world-card:hover {
+  transform: translateY(-6px);
+
+  border-color: var(--accent);
+
+  box-shadow: 0 18px 45px
+    color-mix(
+      in srgb,
+      var(--accent) 12%,
+      transparent
+    );
+}
+
+.lp-world-icon,
+.lp-benefit-icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 16px;
+
+  color: var(--accent);
+
+  background: color-mix(
+    in srgb,
+    var(--accent) 12%,
+    transparent
+  );
+
+  margin-bottom: 24px;
+}
+
+.lp-world-card h3 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.lp-world-tagline {
+  color: var(--accent);
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.lp-world-card p {
+  font-size: 14px;
+
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+.lp-card-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  margin-top: auto;
+}
+
+.lp-world-card:hover .lp-card-link {
+  color: var(--accent);
+}
+
+
+/* ========================================
+   EXPERIENCE LOOP
+======================================== */
+
+.lp-loop-panel {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+
+  gap: 40px;
+
+  padding: 42px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 34px;
+}
+
+.lp-loop-content > p {
+  font-size: 14px;
+}
+
+.lp-loop-tabs {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+  margin-block: 28px;
+}
+
+.lp-loop-tabs button {
+  padding: 8px 14px;
+
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lp-loop-tabs button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.lp-loop-detail {
+  padding: 22px;
+
+  min-height: 150px;
+
+  border-radius: 18px;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--primary) 25%,
+      transparent
+    );
+
+  background: var(--purple-soft);
+}
+
+.lp-loop-detail h3 {
+  color: var(--lavender);
+  margin-bottom: 10px;
+}
+
+.lp-loop-detail p {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.lp-loop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 13px;
+}
+
+.lp-loop-card {
+  padding: 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: var(--surface-secondary);
+  color: var(--text);
+
+  text-align: left;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.lp-loop-card.active {
+  border-color: var(--lavender);
+  background: var(--purple-soft);
+}
+
+.lp-loop-card small {
+  display: block;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  letter-spacing: 1.5px;
+
+  margin-bottom: 12px;
+}
+
+.lp-loop-card strong {
+  display: block;
+  font-size: 14px;
+}
+
+.lp-loop-card p {
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+
+/* ========================================
+   LIFE PASSPORT
+======================================== */
+
+.lp-passport-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  align-items: center;
+  gap: 70px;
+}
+
+.lp-passport-section > div > p {
+  font-size: 14px;
+}
+
+.lp-passport-features {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+  margin: 28px 0;
+}
+
+.lp-passport-features span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lp-passport-features svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.lp-passport-card {
+  padding: 28px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(167, 139, 250, 0.05),
+      transparent
+    ),
+    var(--surface);
+
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--gold) 28%,
+      var(--border)
+    );
+
+  border-radius: 30px;
+
+  box-shadow: 0 20px 60px
+    rgba(161, 98, 7, 0.08);
+}
+
+.lp-passport-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 15px;
+}
+
+.lp-passport-top .lp-planet-logo {
+  width: 48px;
+  height: 48px;
+}
+
+.lp-passport-label {
+  display: block;
+
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2.6px;
+
+  margin-bottom: 12px;
+}
+
+.lp-passport-top h3 {
+  font-size: 27px;
+  margin-bottom: 5px;
+}
+
+.lp-passport-top p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.lp-passport-xp {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-top: 28px;
+  margin-bottom: 10px;
+
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lp-passport-progress {
+  height: 8px;
+
+  border-radius: 30px;
+  background: var(--surface-hover);
+
+  overflow: hidden;
+}
+
+.lp-passport-progress > div {
+  height: 100%;
+
+  border-radius: 30px;
+
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #2dd4bf
+  );
+}
+
+.lp-passport-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 9px;
+  margin-top: 25px;
+}
+
+.lp-passport-stats > div {
+  padding: 15px 8px;
+
+  text-align: center;
+
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.lp-passport-stats strong {
+  display: block;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 23px;
+}
+
+.lp-passport-stats small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.lp-passport-badges {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.lp-passport-badges > div {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  color: var(--gold);
+  background: rgba(251, 191, 36, 0.08);
+
+  border: 1px solid rgba(251, 191, 36, 0.25);
+
+  font-size: 12px;
+}
+
+.lp-preview-label {
+  display: block;
+
+  color: var(--muted);
+  font-size: 11px;
+
+  margin-top: 17px;
+}
+
+
+/* ========================================
+   GLOBAL STORIES
+======================================== */
+
+.lp-story-grid,
+.lp-quest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.lp-story-card {
+  overflow: hidden;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.lp-story-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.lp-story-card img,
+.lp-story-card .lp-image-fallback {
+  display: block;
+
+  width: 100%;
+  height: 195px;
+
+  object-fit: cover;
+}
+
+.lp-image-fallback {
+  display: grid !important;
+  place-items: center;
+
+  color: var(--lavender);
+
+  background: linear-gradient(
+    135deg,
+    var(--purple-soft),
+    var(--teal-soft)
+  );
+}
+
+.lp-story-content {
+  padding: 23px;
+}
+
+.lp-story-content small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lp-story-content h3 {
+  font-size: 17px;
+  margin: 10px 0;
+}
+
+.lp-story-content p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   ADVENTURE CARDS
+======================================== */
+
+.lp-quest-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 25px;
+
+  border: 1px solid var(--border);
+  border-radius: 25px;
+
+  background: var(--surface);
+
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.lp-quest-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--lavender);
+
+  box-shadow: 0 15px 35px
+    rgba(124, 58, 237, 0.12);
+}
+
+.lp-quest-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: 23px;
+}
+
+.lp-quest-top span {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  padding: 4px 8px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.lp-quest-top strong {
+  color: var(--gold);
+  font-size: 12px;
+
+  margin-left: auto;
+}
+
+.lp-quest-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.lp-quest-card p {
+  font-size: 14px;
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+.lp-quest-card > small {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+  margin-top: auto;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+
+/* ========================================
+   PRODUCT BENEFITS
+======================================== */
+
+.lp-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.lp-benefit-card {
+  padding: 25px;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 24px;
+}
+
+.lp-benefit-icon {
+  --accent: var(--lavender);
+
+  width: 44px;
+  height: 44px;
+
+  margin-bottom: 20px;
+}
+
+.lp-benefit-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.lp-benefit-card p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   FINAL CTA
+======================================== */
+
+.lp-final-cta {
+  text-align: center;
+
+  padding-block: 100px;
+}
+
+.lp-final-cta > svg {
+  color: var(--primary);
+  margin-bottom: 25px;
+}
+
+.lp-final-cta h2 {
+  max-width: 960px;
+
+  margin: 0 auto 20px;
+
+  font-size: clamp(25px, 2.7vw, 34px);
+  line-height: 1.4;
+}
+
+.lp-final-cta p {
+  font-size: 14px;
+}
+
+.lp-final-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  margin-top: 35px;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.lp-footer {
+  padding-top: 50px;
+
+  border-top: 1px solid var(--border);
+}
+
+.lp-footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+
+  gap: 40px;
+
+  padding-bottom: 50px;
+}
+
+.lp-footer-grid h4 {
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  margin-bottom: 18px;
+}
+
+.lp-footer-grid p {
+  max-width: 280px;
+
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+.lp-footer-grid > div:not(:first-child) a,
+.lp-footer-grid > div > button {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+}
+
+.lp-footer-grid > div > button {
+  padding: 0;
+
+  background: transparent;
+  border: none;
+}
+
+.lp-footer-grid a:hover,
+.lp-footer-grid button:hover {
+  color: var(--lavender);
+}
+
+.lp-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-block: 25px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+
+/* ========================================
+   PUBLIC DEMO MODAL
+======================================== */
+
+.lp-demo-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+}
+
+.lp-demo-modal {
+  position: relative;
+
+  width: min(650px, 100%);
+  max-height: 90dvh;
+
+  overflow-y: auto;
+
+  padding: 35px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+
+  box-shadow: var(--shadow);
+}
+
+.lp-demo-close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+
+  display: grid;
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  border-radius: 50%;
+  border: 1px solid var(--border);
+
+  background: var(--surface-secondary);
+  color: var(--text);
+}
+
+.lp-demo-modal h2 {
+  font-size: 30px;
+  padding-right: 15px;
+}
+
+.lp-demo-modal > p {
+  font-size: 14px;
+}
+
+.lp-demo-worlds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+  margin-block: 25px;
+}
+
+.lp-demo-worlds button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+  padding: 15px 8px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--surface-secondary);
+  color: var(--accent);
+
+  font-size: 13px;
+}
+
+.lp-demo-worlds button.active {
+  border-color: var(--accent);
+
+  background: color-mix(
+    in srgb,
+    var(--accent) 9%,
+    var(--surface)
+  );
+}
+
+.lp-demo-preview {
+  min-height: 220px;
+
+  padding: 25px;
+  margin-bottom: 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: color-mix(
+    in srgb,
+    var(--accent) 6%,
+    var(--surface)
+  );
+}
+
+.lp-demo-preview svg {
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.lp-demo-preview h3 {
+  margin-bottom: 10px;
+}
+
+.lp-demo-preview strong {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.lp-demo-preview p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+
+  .lp-nav-links {
+    gap: 15px;
+  }
+
+  .lp-nav-actions {
+    gap: 12px;
+  }
+
+  .lp-hero {
+    min-height: 620px;
+    gap: 20px;
+  }
+
+  .lp-hero h1 {
+    font-size: 50px;
+  }
+
+  .lp-hero-visual {
+    height: 410px;
+  }
+
+  .lp-passport-section {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .lp-menu-button {
+    display: grid;
+  }
+
+  .lp-nav-links {
+    display: none;
+
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    padding: 25px;
+  }
+
+  .lp-nav-links.open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .lp-hero {
+    grid-template-columns: 1fr;
+
+    padding-block: 65px;
+    gap: 30px;
+  }
+
+  .lp-hero-content {
+    text-align: center;
+  }
+
+  .lp-hero-description {
+    margin-inline: auto;
+  }
+
+  .lp-hero-actions,
+  .lp-hero-promises {
+    justify-content: center;
+  }
+
+  .lp-hero-visual {
+    width: min(500px, 100%);
+    margin-inline: auto;
+  }
+
+  .lp-section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .lp-section-heading > p {
+    max-width: 100%;
+  }
+
+  .lp-world-grid,
+  .lp-story-grid,
+  .lp-quest-grid,
+  .lp-benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp-loop-panel,
+  .lp-passport-section {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+
+  .lp-container {
+    width: calc(100% - 32px);
+  }
+
+  .lp-nav {
+    gap: 8px;
+  }
+
+  .lp-brand {
+    font-size: 17px;
+    gap: 5px;
+  }
+
+  .lp-planet-logo {
+    width: 29px;
+    height: 29px;
+  }
+
+  .lp-nav-actions {
+    gap: 7px;
+  }
+
+  .lp-nav .lp-button {
+    font-size: 11px;
+    padding: 10px 12px;
+  }
+
+  .lp-sign-in {
+    display: none;
+  }
+
+  .lp-theme-button,
+  .lp-menu-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .lp-hero h1 {
+    font-size: clamp(36px, 10vw, 48px);
+    letter-spacing: -1.8px;
+  }
+
+  .lp-hero h1 br {
+    display: none;
+  }
+
+  .lp-hero-description {
+    font-size: 14px;
+  }
+
+  .lp-hero-tag {
+    font-size: 10px;
+  }
+
+  .lp-hero-actions {
+    gap: 10px;
+  }
+
+  .lp-hero-actions .lp-button {
+    font-size: 12px;
+    padding: 13px 17px;
+  }
+
+  .lp-hero-promises {
+    gap: 12px;
+  }
+
+  .lp-hero-visual {
+    height: 350px;
+  }
+
+  .lp-floating-card img,
+  .lp-floating-card .lp-image-fallback {
+    height: 105px;
+  }
+
+  .lp-floating-card strong {
+    font-size: 11px;
+  }
+
+  .lp-floating-card small {
+    font-size: 9px;
+  }
+
+  .lp-floating-quest {
+    left: 0;
+    bottom: 19%;
+    padding: 10px;
+  }
+
+  .lp-floating-quest strong {
+    font-size: 10px;
+  }
+
+  .lp-section {
+    padding-block: 40px;
+  }
+
+  .lp-world-grid,
+  .lp-story-grid,
+  .lp-quest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-world-card {
+    min-height: auto;
+    padding: 23px;
+  }
+
+  .lp-loop-panel {
+    padding: 22px;
+    border-radius: 24px;
+    gap: 25px;
+  }
+
+  .lp-loop-card {
+    padding: 13px;
+  }
+
+  .lp-loop-content h2 {
+    font-size: 27px;
+  }
+
+  .lp-loop-content h2 br {
+    display: none;
+  }
+
+  .lp-passport-card {
+    padding: 18px;
+  }
+
+  .lp-passport-stats {
+    gap: 5px;
+  }
+
+  .lp-passport-stats strong {
+    font-size: 19px;
+  }
+
+  .lp-passport-stats small {
+    font-size: 10px;
+  }
+
+  .lp-benefit-grid {
+    gap: 12px;
+  }
+
+  .lp-benefit-card {
+    padding: 16px;
+  }
+
+  .lp-final-cta {
+    padding-block: 60px;
+  }
+
+  .lp-footer-grid {
+    gap: 25px;
+  }
+
+  .lp-footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .lp-footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lp-demo-modal {
+    padding: 23px;
+  }
+
+  .lp-demo-modal h2 {
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lp-floating-card,
+  .lp-floating-quest,
+  .lp-planet-large {
+    animation: none;
+  }
+
+  .lp-world-card:hover,
+  .lp-story-card:hover,
+  .lp-quest-card:hover,
+  .lp-button:hover {
+    transform: none;
+  }
+}

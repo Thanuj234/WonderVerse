@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
@@ -5,16 +6,17 @@ import { Link } from "react-router-dom";
 import {
   Pencil,
   Trash2,
+  Share2,
+  ArrowRight,
 } from "lucide-react";
 
 import toast from "react-hot-toast";
 
 import Avatar from "../Avatar";
+import ImageUploader from "../ImageUploader";
 
 import ReactionBar from "./ReactionBar";
-
 import CommentSection from "./CommentSection";
-
 import BookmarkButton from "./BookmarkButton";
 
 import {
@@ -35,8 +37,9 @@ export default function PostCard({
 
   const [busy, setBusy] = useState(false);
 
-  const [imageFailed, setImageFailed] =
-    useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  const [imagePending, setImagePending] = useState(false);
 
   const [form, setForm] = useState({
 
@@ -48,7 +51,7 @@ export default function PostCard({
   });
 
   const world = worlds.find(
-    (item) => item.value === post.world
+    item => item.value === post.world
   );
 
   useEffect(() => {
@@ -56,6 +59,38 @@ export default function PostCard({
     setImageFailed(false);
 
   }, [post.imageUrl]);
+
+  // Format post creation time
+
+  const formatTime = value => {
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    const minutes = Math.max(
+      0,
+      Math.floor(
+        (Date.now() - date.getTime()) / 60000
+      )
+    );
+
+    if (minutes < 1) return "Just now";
+
+    if (minutes < 60) return `${minutes}m`;
+
+    if (minutes < 1440) {
+
+      return `${Math.floor(minutes / 60)}h`;
+    }
+
+    if (minutes < 10080) {
+
+      return `${Math.floor(minutes / 1440)}d`;
+    }
+
+    return date.toLocaleDateString();
+  };
 
   // Open edit form
 
@@ -70,36 +105,62 @@ export default function PostCard({
       world: post.world,
     });
 
+    setImagePending(false);
+
     setEditing(true);
   };
 
-  // Update post
+  // Cancel editing
 
-  const handleUpdate = async (event) => {
+  const handleCancelEdit = () => {
+
+    setEditing(false);
+
+    setImagePending(false);
+
+    setForm({
+
+      content: post.content,
+
+      imageUrl: post.imageUrl || "",
+
+      world: post.world,
+    });
+  };
+
+  // Update existing post
+
+  const handleUpdate = async event => {
 
     event.preventDefault();
 
     if (!form.content.trim() || busy) return;
 
+    if (imagePending) {
+
+      toast.error(
+        "Please complete the image upload first."
+      );
+
+      return;
+    }
+
     setBusy(true);
 
     try {
 
-      const updated = await updatePost(
+      const updated = await updatePost(post.id, {
 
-        post.id,
+        content: form.content.trim(),
 
-        {
+        imageUrl: form.imageUrl.trim(),
 
-          content: form.content.trim(),
-
-          imageUrl: form.imageUrl.trim(),
-
-          world: form.world,
-        }
-      );
+        world: form.world,
+      });
 
       setImageFailed(false);
+
+      setImagePending(false);
 
       setEditing(false);
 
@@ -110,9 +171,7 @@ export default function PostCard({
     } catch (error) {
 
       toast.error(
-
         error.response?.data?.message ||
-
         "Unable to update post."
       );
 
@@ -128,9 +187,7 @@ export default function PostCard({
 
     if (busy) return;
 
-    if (!window.confirm(
-      "Delete this experience?"
-    )) {
+    if (!window.confirm("Delete this experience?")) {
 
       return;
     }
@@ -148,9 +205,7 @@ export default function PostCard({
     } catch (error) {
 
       toast.error(
-
         error.response?.data?.message ||
-
         "Unable to delete post."
       );
 
@@ -160,38 +215,137 @@ export default function PostCard({
     }
   };
 
+  // Share experience
+
+  const handleShare = async () => {
+
+    const profileUrl = new URL(
+
+      `/profile/${encodeURIComponent(post.author.username)}`,
+
+      window.location.origin
+
+    ).href;
+
+    const text =
+
+      `${post.author.fullName} shared on WonderVerse:\n\n` +
+
+      post.content;
+
+    try {
+
+      if (navigator.share) {
+
+        await navigator.share({
+
+          title: "WonderVerse Experience",
+
+          text,
+
+          url: profileUrl,
+        });
+
+      } else if (navigator.clipboard) {
+
+        await navigator.clipboard.writeText(
+
+          `${text}\n\n${profileUrl}`
+
+        );
+
+        toast.success(
+          "Experience copied to clipboard!"
+        );
+
+      } else {
+
+        toast.error(
+          "Sharing is unavailable in this browser."
+        );
+      }
+
+    } catch (error) {
+
+      if (error.name !== "AbortError") {
+
+        toast.error("Unable to share experience.");
+      }
+    }
+  };
+
   return (
 
-    <article className="wv-panel wv-post">
+    <article className="wv-panel wv-post wvr-post">
 
-      {/* Author information */}
+      {/* Post header */}
 
       <div className="wv-post-header">
 
-        <Link
-          className="wv-post-author"
-          to={`/profile/${post.author.username}`}
-        >
+        <div className="wvr-post-identity">
 
-          <Avatar
-            name={post.author.fullName}
-            image={post.author.profileImageUrl}
-            size={45}
-          />
+          <Link to={`/profile/${post.author.username}`}>
 
-          <div>
+            <Avatar
+              name={post.author.fullName}
+              image={post.author.profileImageUrl}
+              size={45}
+            />
 
-            <strong>
-              {post.author.fullName}
-            </strong>
+          </Link>
 
-            <small>
-              @{post.author.username}
-            </small>
+          <div className="wvr-author-details">
+
+            <Link
+              to={`/profile/${post.author.username}`}
+              className="wvr-author-line"
+            >
+
+              <strong>
+
+                {post.author.fullName}
+
+              </strong>
+
+              <small>
+
+                @{post.author.username}
+
+                {post.author.country
+                  ? ` · ${post.author.country}`
+                  : ""}
+
+              </small>
+
+            </Link>
+
+            <div className="wv-post-meta">
+
+              <span
+                className="wv-world-badge"
+                style={{
+                  "--world-color":
+                    world?.color || "#A78BFA",
+                }}
+              >
+
+                {world?.name || post.world}
+
+              </span>
+
+              <small>
+
+                {formatTime(post.createdAt)}
+
+              </small>
+
+            </div>
 
           </div>
 
-        </Link>
+        </div>
+
+        {/* Owner actions */}
 
         {post.ownedByMe && (
 
@@ -201,7 +355,7 @@ export default function PostCard({
               type="button"
               className="wv-icon-button"
               onClick={handleEdit}
-              disabled={busy}
+              disabled={busy || editing}
               aria-label="Edit post"
             >
 
@@ -213,7 +367,7 @@ export default function PostCard({
               type="button"
               className="wv-icon-button wv-danger"
               onClick={handleDelete}
-              disabled={busy}
+              disabled={busy || editing}
               aria-label="Delete post"
             >
 
@@ -224,33 +378,6 @@ export default function PostCard({
           </div>
 
         )}
-
-      </div>
-
-      {/* World and date */}
-
-      <div className="wv-post-meta">
-
-        <span
-          className="wv-world-badge"
-          style={{
-            color: world?.color,
-            background:
-              `${world?.color || "#A78BFA"}18`,
-          }}
-        >
-
-          {world?.name || post.world}
-
-        </span>
-
-        <small>
-
-          {new Date(
-            post.createdAt
-          ).toLocaleString()}
-
-        </small>
 
       </div>
 
@@ -265,41 +392,56 @@ export default function PostCard({
 
           <textarea
             value={form.content}
-            onChange={(event) =>
-              setForm({
-                ...form,
+            onChange={event =>
+
+              setForm(previous => ({
+
+                ...previous,
+
                 content: event.target.value,
-              })
+              }))
             }
             maxLength={2000}
             rows={4}
+            disabled={busy}
             required
           />
 
-          <input
-            type="url"
-            placeholder="HTTPS image URL"
+          {/* Replace or remove post photograph */}
+
+          <ImageUploader
             value={form.imageUrl}
-            maxLength={1000}
-            onChange={(event) =>
-              setForm({
-                ...form,
-                imageUrl: event.target.value,
-              })
+            label="Change experience photograph"
+            disabled={busy}
+            onPendingChange={setImagePending}
+            onChange={imageUrl =>
+
+              setForm(previous => ({
+
+                ...previous,
+
+                imageUrl,
+              }))
             }
           />
 
+          {/* Select world */}
+
           <select
             value={form.world}
-            onChange={(event) =>
-              setForm({
-                ...form,
+            disabled={busy}
+            onChange={event =>
+
+              setForm(previous => ({
+
+                ...previous,
+
                 world: event.target.value,
-              })
+              }))
             }
           >
 
-            {worlds.map((item) => (
+            {worlds.map(item => (
 
               <option
                 key={item.value}
@@ -320,7 +462,7 @@ export default function PostCard({
               type="button"
               className="wv-secondary-button"
               disabled={busy}
-              onClick={() => setEditing(false)}
+              onClick={handleCancelEdit}
             >
 
               Cancel
@@ -331,11 +473,17 @@ export default function PostCard({
               type="submit"
               className="wv-primary-button"
               disabled={
-                busy || !form.content.trim()
+                busy ||
+                imagePending ||
+                !form.content.trim()
               }
             >
 
-              {busy ? "Saving..." : "Save"}
+              {busy
+                ? "Saving..."
+                : imagePending
+                ? "Upload photo first"
+                : "Save"}
 
             </button>
 
@@ -347,11 +495,15 @@ export default function PostCard({
 
         <>
 
+          {/* Post content */}
+
           <p className="wv-post-content">
 
             {post.content}
 
           </p>
+
+          {/* Display uploaded photograph */}
 
           {post.imageUrl && !imageFailed && (
 
@@ -366,25 +518,59 @@ export default function PostCard({
 
           )}
 
+          {post.imageUrl && imageFailed && (
+
+            <div className="wvr-image-unavailable">
+
+              Photograph currently unavailable.
+
+            </div>
+
+          )}
+
         </>
 
       )}
 
-      {/* Experience reactions */}
+      {/* Experience world integration */}
+
+      {world && (
+
+        <Link
+          to={world.route}
+          className="wvr-post-world-link"
+          style={{
+            "--world-color": world.color,
+          }}
+        >
+
+          {post.world === "EXPLORE"
+            ? "Explore this world"
+            : post.world === "CURIOSITY"
+            ? "Discover more"
+            : `Visit ${world.name}`}
+
+          <ArrowRight size={14} />
+
+        </Link>
+
+      )}
+
+      {/* Reactions */}
 
       <ReactionBar
         key={`reaction-${post.id}`}
         postId={post.id}
       />
 
-      {/* Comment management */}
+      {/* Comments */}
 
       <CommentSection
         key={`comment-${post.id}`}
         postId={post.id}
       />
 
-      {/* Bookmark functionality */}
+      {/* Bookmark and share actions */}
 
       <div className="wv-post-actions">
 
@@ -394,9 +580,19 @@ export default function PostCard({
           onBookmarkChanged={onBookmarkChanged}
         />
 
+        <button
+          type="button"
+          onClick={handleShare}
+        >
+
+          <Share2 size={17} />
+
+          Share
+
+        </button>
+
       </div>
 
     </article>
-
   );
 }

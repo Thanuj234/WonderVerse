@@ -3,6 +3,11 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { motion } from "framer-motion";
+import WorldProgress from "../components/WorldProgress";
+
+import UnifiedTimeline from "../components/UnifiedTimeline";
+
+import "../styles/integration.css";
 
 import {
   Orbit,
@@ -488,6 +493,12 @@ export default function LifePassport() {
                   </div>
 
                 </div>
+                <WorldProgress
+  key={`progress-${reloadKey}`}
+  completedAdventures={
+    passport.completedAdventures
+  }
+/>
 
                 {/* Achievement collection */}
 
@@ -652,138 +663,12 @@ export default function LifePassport() {
 
                 {/* Experience timeline */}
 
-                <section className="wv-panel passport-section">
+                {/* Unified Experience Timeline */}
 
-                  <div className="passport-section-heading">
-
-                    <div>
-
-                      <h2>
-
-                        <BookOpen
-                          size={23}
-                          color="#2DD4BF"
-                        />
-
-                        Experience Timeline
-
-                      </h2>
-
-                      <p>
-
-                        A collection of your meaningful moments.
-
-                      </p>
-
-                    </div>
-
-                  </div>
-
-                  {passport.timeline.length === 0 ? (
-
-                    <div className="passport-empty">
-
-                      <Compass size={45} />
-
-                      <h3>Your journey is waiting</h3>
-
-                      <p>
-
-                        Complete an adventure to create
-                        your first memory.
-
-                      </p>
-
-                      <button
-                        type="button"
-                        className="primary-button"
-                        onClick={() =>
-                          navigate("/adventure")
-                        }
-                      >
-
-                        Discover Adventures
-
-                        <ArrowRight size={17} />
-
-                      </button>
-
-                    </div>
-
-                  ) : (
-
-                    <div className="passport-timeline">
-
-                      {passport.timeline.map(item => (
-
-                        <article
-                          key={item.id}
-                          className="passport-timeline-item"
-                        >
-
-                          <div className="passport-timeline-dot">
-
-                            <Compass size={19} />
-
-                          </div>
-
-                          <div className="passport-timeline-content">
-
-                            <div className="passport-timeline-top">
-
-                              <span>
-
-                                ADVENTURE WORLD
-
-                              </span>
-
-                              <strong>
-
-                                +{item.xpEarned} XP
-
-                              </strong>
-
-                            </div>
-
-                            <h3>{item.title}</h3>
-
-                            <small>
-
-                              {formatDate(item.completedAt)}
-
-                              {" · "}
-
-                              {item.durationMinutes} min
-
-                            </small>
-
-                            <p>{item.reflection}</p>
-
-                            {item.imageUrl && (
-
-                              <img
-                                src={item.imageUrl}
-                                alt="Adventure memory"
-                                loading="lazy"
-                                referrerPolicy="no-referrer"
-                                onError={event => {
-                                  event.currentTarget.hidden = true;
-                                }}
-                              />
-
-                            )}
-
-                          </div>
-
-                        </article>
-
-                      ))}
-
-                    </div>
-
-                  )}
-
-                </section>
+<UnifiedTimeline
+  key={`timeline-${reloadKey}`}
+  adventures={passport.timeline || []}
+/>
 
                 <div className="passport-bottom">
 

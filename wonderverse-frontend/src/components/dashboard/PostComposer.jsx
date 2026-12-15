@@ -1,17 +1,18 @@
+
 import { useState } from "react";
 
 import {
   Image,
-  Send,
+  Globe,
   X,
 } from "lucide-react";
 
 import toast from "react-hot-toast";
 
 import Avatar from "../Avatar";
+import ImageUploader from "../ImageUploader";
 
 import { useAuth } from "../../context/AuthContext";
-
 import { createPost } from "../../api/postApi";
 
 import { worlds } from "./Sidebar";
@@ -28,17 +29,36 @@ export default function PostComposer({
   const [world, setWorld] = useState("");
   const [showImage, setShowImage] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [imagePending, setImagePending] = useState(false);
 
   const currentWorld =
     world || selectedWorld || "EXPLORE";
 
-  const handleSubmit = async (event) => {
+  const firstName =
+    user?.fullName?.split(" ")[0] || "Explorer";
+
+  // Remove selected photograph
+
+  const removeImage = () => {
+
+    setImageUrl("");
+    setShowImage(false);
+    setImagePending(false);
+  };
+
+  // Publish experience
+
+  const handleSubmit = async event => {
 
     event.preventDefault();
 
-    if (!content.trim()) {
+    if (loading || !content.trim()) return;
 
-      toast.error("Write your experience first.");
+    if (imagePending) {
+
+      toast.error(
+        "Please complete the image upload first."
+      );
 
       return;
     }
@@ -48,19 +68,23 @@ export default function PostComposer({
     try {
 
       const post = await createPost({
+
         content: content.trim(),
+
         imageUrl: imageUrl.trim(),
+
         world: currentWorld,
       });
 
       setContent("");
       setImageUrl("");
       setShowImage(false);
+      setImagePending(false);
       setWorld("");
 
       toast.success("Experience shared!");
 
-      onPostCreated(post);
+      onPostCreated?.(post);
 
     } catch (error) {
 
@@ -78,9 +102,11 @@ export default function PostComposer({
   return (
 
     <form
-      className="wv-panel wv-composer"
+      className="wv-panel wv-composer wvr-composer"
       onSubmit={handleSubmit}
     >
+
+      {/* User avatar and experience input */}
 
       <div className="wv-composer-input">
 
@@ -94,103 +120,151 @@ export default function PostComposer({
         />
 
         <textarea
-          placeholder="What did you discover today?"
+          placeholder={`What did you discover, ${firstName}?`}
+          aria-label="Write your experience"
           value={content}
-          onChange={(event) =>
+          onChange={event =>
             setContent(event.target.value)
           }
           maxLength={2000}
           rows={3}
+          disabled={loading}
           required
         />
 
       </div>
 
-      {showImage && (
+      {/* Select experience world */}
 
-        <div className="wv-image-input">
+      <div className="wvr-composer-worlds">
 
-          <input
-            type="url"
-            placeholder="Enter HTTPS image URL"
-            value={imageUrl}
-            maxLength={1000}
-            onChange={(event) =>
-              setImageUrl(event.target.value)
-            }
-          />
+        {worlds.map(item => (
 
           <button
+            key={item.value}
             type="button"
-            className="wv-icon-button"
-            onClick={() => {
-              setImageUrl("");
-              setShowImage(false);
+            aria-pressed={
+              currentWorld === item.value
+            }
+            className={
+              currentWorld === item.value
+                ? "selected"
+                : ""
+            }
+            style={{
+              "--world-color": item.color,
             }}
+            disabled={loading}
+            onClick={() => setWorld(item.value)}
           >
-            <X size={18} />
+
+            {item.name.replace(" World", "")}
+
           </button>
+
+        ))}
+
+      </div>
+
+      {/* Photograph upload section */}
+
+      {showImage && (
+
+        <div className="wvr-media-section">
+
+          <div className="wvr-media-heading">
+
+            <span>
+              <Image size={17} />
+              Add a photograph
+            </span>
+
+            <button
+              type="button"
+              className="wv-icon-button"
+              aria-label="Remove image"
+              disabled={loading}
+              onClick={removeImage}
+            >
+
+              <X size={18} />
+
+            </button>
+
+          </div>
+
+          <ImageUploader
+            value={imageUrl}
+            onChange={setImageUrl}
+            onPendingChange={setImagePending}
+            label="Upload your experience photograph"
+            disabled={loading}
+          />
 
         </div>
 
       )}
 
-      {showImage &&
-        imageUrl.startsWith("https://") && (
-
-          <img
-            className="wv-post-image"
-            src={imageUrl}
-            alt="Post preview"
-            referrerPolicy="no-referrer"
-          />
-
-        )}
-
-      <small className="wv-character-count">
-        {content.length}/2000
-      </small>
+      {/* Composer actions */}
 
       <div className="wv-composer-actions">
 
         <button
           type="button"
-          className="wv-icon-button"
-          onClick={() => setShowImage(!showImage)}
-          aria-label="Add image"
+          className="wvr-action-pill"
+          aria-expanded={showImage}
+          disabled={loading}
+          onClick={() => {
+
+            if (showImage) {
+
+              removeImage();
+
+            } else {
+
+              setShowImage(true);
+            }
+          }}
         >
-          <Image size={22} color="#38BDF8" />
+
+          <Image size={16} />
+
+          {showImage ? "Remove photo" : "Photo"}
+
         </button>
 
-        <select
-          value={currentWorld}
-          onChange={(event) =>
-            setWorld(event.target.value)
-          }
+        <span
+          className="wvr-action-pill"
+          title="Visible to signed-in WonderVerse users"
         >
 
-          {worlds.map((item) => (
+          <Globe size={15} />
 
-            <option
-              key={item.value}
-              value={item.value}
-            >
-              {item.name}
-            </option>
+          Everyone
 
-          ))}
+        </span>
 
-        </select>
+        <small className="wv-character-count">
+
+          {content.length}/2000
+
+        </small>
 
         <button
           type="submit"
           className="wv-primary-button"
-          disabled={loading || !content.trim()}
+          disabled={
+            loading ||
+            imagePending ||
+            !content.trim()
+          }
         >
 
-          <Send size={16} />
-
-          {loading ? "Sharing..." : "Share"}
+          {loading
+            ? "Publishing..."
+            : imagePending
+            ? "Upload photo first"
+            : "Publish"}
 
         </button>
 

@@ -1,6 +1,6 @@
 package com.wonderverse.service;
 
-import java.net.URI;
+import com.wonderverse.util.ImageUrlValidator;
 import java.util.HashSet;
 import java.util.List;
 
@@ -143,33 +143,8 @@ public class ProfileService {
 
     private void validateImageUrl(String imageUrl) {
 
-        if (imageUrl == null ||
-                imageUrl.isBlank()) {
-
-            return;
-        }
-
-        try {
-
-            URI uri = URI.create(imageUrl.trim());
-
-            if (!"https".equalsIgnoreCase(
-                    uri.getScheme()) ||
-                    uri.getHost() == null ||
-                    uri.getUserInfo() != null) {
-
-                throw new IllegalArgumentException();
-            }
-
-        } catch (IllegalArgumentException exception) {
-
-            throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Profile image must use a valid HTTPS URL"
-            );
-        }
-    }
-
+    ImageUrlValidator.validate(imageUrl);
+}
     // Convert User entity into safe response DTO
 
     private ProfileResponse mapToProfile(User user) {

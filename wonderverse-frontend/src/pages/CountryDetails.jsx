@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import { motion } from "framer-motion";
+import "../styles/exploreExpansion.css";
 
 import {
   ArrowLeft,
@@ -35,17 +36,20 @@ import {
 
 import "../styles/explore.css";
 
-const flags = {
-
-  IN: "🇮🇳",
-  JP: "🇯🇵",
-  IT: "🇮🇹",
-  BR: "🇧🇷",
-  KR: "🇰🇷",
-  NO: "🇳🇴",
-  FR: "🇫🇷",
-  AU: "🇦🇺",
-};
+const flags = Object.fromEntries(
+  [
+    "IN", "JP", "IT", "BR", "KR", "NO", "FR", "AU",
+    "CN", "TH", "ID", "CH", "GR", "ES", "US", "CA",
+    "MX", "PE", "AR", "EG", "KE", "MA", "NZ", "FJ",
+  ].map(code => [
+    code,
+    String.fromCodePoint(
+      ...[...code].map(
+        character => 127397 + character.charCodeAt(0)
+      )
+    ),
+  ])
+);
 
 export default function CountryDetails() {
 
@@ -322,11 +326,42 @@ export default function CountryDetails() {
 
                 <section className="wv-panel explore-about">
 
-                  <h2>Welcome to {country.name}</h2>
+  <h2>Welcome to {country.name}</h2>
 
-                  <p>{country.description}</p>
+  <p>{country.description}</p>
 
-                </section>
+  <div
+    className="ex-detail-actions"
+    style={{ marginTop: 20 }}
+  >
+
+    <Link
+      className="explore-button"
+      to={
+        `/explore?tab=destinations&countryCode=` +
+        country.countryCode
+      }
+    >
+
+      Discover places in {country.name}
+
+    </Link>
+
+    <Link
+      className="wv-secondary-button"
+      to={
+        `/explore?tab=stories&countryCode=` +
+        country.countryCode
+      }
+    >
+
+      Cultural stories
+
+    </Link>
+
+  </div>
+
+</section>
 
                 {/* Culture, food, landmarks and traditions */}
 

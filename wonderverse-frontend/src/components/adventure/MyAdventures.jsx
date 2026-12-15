@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import ImageUploader from "../ImageUploader";
 import {
   Compass,
   Clock,
@@ -47,6 +47,7 @@ export default function MyAdventures({
   const [reflection, setReflection] = useState("");
 
   const [imageUrl, setImageUrl] = useState("");
+  const [imagePending, setImagePending] = useState(false);
 
   const [busyId, setBusyId] = useState(null);
 
@@ -66,6 +67,10 @@ export default function MyAdventures({
   const handleComplete = async (adventure) => {
 
     if (busyId !== null) return;
+    if (imagePending) {
+  toast.error("Please complete the image upload first.");
+  return;
+}
 
     if (reflection.trim().length < 10) {
 
@@ -342,29 +347,23 @@ export default function MyAdventures({
 
                   </small>
 
-                  <label>
-
-                    Experience image URL (optional)
-
-                  </label>
-
-                  <input
-                    type="url"
-                    maxLength={1000}
-                    value={imageUrl}
-                    onChange={event =>
-                      setImageUrl(event.target.value)
-                    }
-                    placeholder="https://..."
-                  />
+                  <ImageUploader
+  key={adventure.id}
+  value={imageUrl}
+  onChange={setImageUrl}
+  onPendingChange={setImagePending}
+  label="Upload your adventure photograph"
+  disabled={busyId !== null}
+/>
 
                   <button
                     type="button"
                     className="adv-complete-button"
                     disabled={
-                      busyId !== null ||
-                      reflection.trim().length < 10
-                    }
+  busyId !== null ||
+  imagePending ||
+  reflection.trim().length < 10
+}
                     onClick={() =>
                       handleComplete(adventure)
                     }

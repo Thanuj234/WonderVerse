@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-
+import ImageUploader from "../components/ImageUploader";
 import {
   ArrowLeft,
   MapPin,
@@ -86,7 +86,7 @@ export default function Profile() {
 
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
-
+  const [imagePending, setImagePending] = useState(false);
   // Experience timeline states
 
   const [userPosts, setUserPosts] = useState([]);
@@ -244,9 +244,14 @@ export default function Profile() {
 
   const handleSave = async (event) => {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    setSaving(true);
+  if (imagePending) {
+    toast.error("Please upload your selected image first.");
+    return;
+  }
+
+  setSaving(true);
 
     try {
 
@@ -863,34 +868,32 @@ export default function Profile() {
                 required
               />
 
-              <label htmlFor="profile-image">
-                Profile image URL
-              </label>
-
-              <input
-                id="profile-image"
-                name="profileImageUrl"
-                type="url"
-                value={form.profileImageUrl}
-                onChange={handleChange}
-                placeholder="https://..."
-                maxLength={1000}
-              />
+              <ImageUploader
+  value={form.profileImageUrl}
+  label="Upload profile photograph"
+  disabled={saving}
+  onPendingChange={setImagePending}
+  onChange={imageUrl =>
+    setForm(previous => ({
+      ...previous,
+      profileImageUrl: imageUrl,
+    }))
+  }
+/>
 
               <button
-                className="profile-save-button"
-                disabled={saving}
-                type="submit"
-              >
+  className="profile-save-button"
+  disabled={saving || imagePending}
+  type="submit"
+>
+  <Save size={18} />
 
-                <Save size={18} />
-
-                {saving
-                  ? "Saving..."
-                  : "Save changes"}
-
-              </button>
-
+  {saving
+    ? "Saving..."
+    : imagePending
+    ? "Complete image upload first"
+    : "Save changes"}
+</button>
             </form>
 
           </motion.div>
