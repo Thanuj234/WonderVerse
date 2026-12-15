@@ -1,3 +1,4 @@
+import SocialLayout from "../components/dashboard/SocialLayout";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -373,8 +374,9 @@ export default function Profile() {
 
   return (
 
+    <SocialLayout>
     <motion.main
-      className="profile-page"
+      className="profile-page social-profile"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
     >
@@ -624,9 +626,10 @@ export default function Profile() {
 
       </section>
 
+      {isOwnProfile && <nav className="social-tabs"><a href="#profile-posts">Posts</a><Link to="/creative">Creative</Link><Link to="/adventure">Adventures</Link><Link to="/passport">Achievements</Link><Link to="/connect?tab=FRIENDS">Connections</Link></nav>}
       {/* Experience Timeline */}
 
-      <section className="profile-section">
+      <section className="profile-section" id="profile-posts">
 
         <div
           style={{
@@ -903,6 +906,7 @@ export default function Profile() {
       )}
 
     </motion.main>
+    </SocialLayout>
 
   );
 }

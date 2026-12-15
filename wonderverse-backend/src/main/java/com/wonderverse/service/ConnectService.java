@@ -30,6 +30,7 @@ import jakarta.persistence.LockModeType;
 
 @Service
 public class ConnectService {
+    private final NotificationService notifications;
 
     private final UserRepository userRepository;
 
@@ -40,11 +41,13 @@ public class ConnectService {
     private final EntityManager entityManager;
 
     public ConnectService(
+        NotificationService notifications,
         UserRepository userRepository,
         UserConnectionRepository connectionRepository,
         PrivateMessageRepository messageRepository,
         EntityManager entityManager
     ) {
+        this.notifications = notifications;
 
         this.userRepository = userRepository;
 
@@ -213,6 +216,7 @@ public class ConnectService {
             ConnectionStatus.PENDING
         );
 
+        notifications.emit(receiver.getId(), me.getId(), "SOCIAL", me.getFullName()+" sent you a friend request", "/connect?tab=REQUESTS");
         return toConnection(
             me,
             connectionRepository.saveAndFlush(connection)
@@ -283,6 +287,7 @@ public class ConnectService {
             ConnectionStatus.ACCEPTED
         );
 
+        notifications.emit(connection.getRequester().getId(), me.getId(), "SOCIAL", me.getFullName()+" accepted your friend request", "/connect?tab=FRIENDS");
         return toConnection(
             me,
             connectionRepository.saveAndFlush(connection)
@@ -458,6 +463,7 @@ public class ConnectService {
 
         message.setReadStatus(false);
 
+        notifications.emit(receiver.getId(), me.getId(), "MESSAGES", me.getFullName()+" sent you a message", "/messages");
         return toMessage(
             me.getId(),
             messageRepository.saveAndFlush(message)

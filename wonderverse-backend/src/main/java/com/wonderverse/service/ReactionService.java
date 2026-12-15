@@ -23,6 +23,7 @@ import jakarta.persistence.LockModeType;
 
 @Service
 public class ReactionService {
+    private final NotificationService notifications;
 
     private final PostReactionRepository reactionRepository;
 
@@ -33,10 +34,12 @@ public class ReactionService {
     private final EntityManager entityManager;
 
     public ReactionService(
+            NotificationService notifications,
             PostReactionRepository reactionRepository,
             PostRepository postRepository,
             UserRepository userRepository,
             EntityManager entityManager) {
+        this.notifications = notifications;
 
         this.reactionRepository = reactionRepository;
         this.postRepository = postRepository;
@@ -82,6 +85,7 @@ public class ReactionService {
         }
 
         reactionRepository.saveAndFlush(reaction);
+        if (existingReaction.isEmpty()) notifications.emit(post.getUser().getId(), user.getId(), "SOCIAL", user.getFullName()+" reacted to your post", "/posts/"+postId);
 
         return buildResponse(postId, user.getId());
     }

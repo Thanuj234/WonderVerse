@@ -36,12 +36,12 @@ public class QuizController {
     public ResponseEntity<List<QuizQuestionResponse>>
             getQuestions(
 
-                @RequestParam TopicCategory category
+                @RequestParam TopicCategory category, Authentication authentication
             ) {
 
         return ResponseEntity.ok(
 
-            quizService.getQuestions(category)
+            quizService.getQuestions(category, authentication.getName())
         );
     }
 

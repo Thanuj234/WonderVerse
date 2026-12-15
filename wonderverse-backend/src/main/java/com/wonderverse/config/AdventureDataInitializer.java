@@ -205,6 +205,19 @@ public class AdventureDataInitializer
             120
         );
 
+        addQuest("Street Stories: Mini Vlog", "Document a public-space issue constructively", "From a safe pedestrian area, observe an issue such as litter or an inaccessible footpath. Record a short narration or storyboard without identifiable strangers, plates or addresses. Suggest one practical improvement. Upload a non-identifying still image if desired.", "Community", Mood.CURIOUS, AdventurePreference.OUTDOOR, 30);
+        addQuest("Cardboard Arcade", "Build a tabletop game from reused cardboard", "Design a simple scoring game. Use safe materials and test three rounds. Photograph your prototype.", "Craft", Mood.CREATIVE, AdventurePreference.INDOOR, 60);
+        addQuest("Pocket Art Gallery", "Create three miniature artworks", "Choose a theme, draw three small pieces and arrange them into a gallery.", "Art", Mood.CREATIVE, AdventurePreference.INDOOR, 30);
+        addQuest("Paper Bridge Challenge", "Test a paper bridge design", "Fold paper into two bridge designs. Test with small coins on a table and compare results.", "Engineering", Mood.CURIOUS, AdventurePreference.INDOOR, 30);
+        addQuest("Neighbourhood Accessibility Audit", "Notice barriers on a familiar route", "Stay on safe public footpaths. Note obstacles and suggest accessible alternatives. Do not photograph people without consent.", "Community", Mood.CURIOUS, AdventurePreference.OUTDOOR, 30);
+        addQuest("Recycled Desk Organizer", "Make useful storage from clean packaging", "Use clean cardboard and tape to create a desk organizer. Avoid sharp tools unless safely supervised.", "Craft", Mood.CREATIVE, AdventurePreference.INDOOR, 30);
+        addQuest("Soundscape Sketch", "Draw the sounds around you", "Listen from a comfortable safe spot. Translate five sounds into shapes and colours.", "Art", Mood.RELAXED, AdventurePreference.ANYWHERE, 15);
+        addQuest("Invent a Board Game", "Create rules for a small original game", "Draw a board, make tokens, define a win condition and play a test round.", "Games", Mood.CREATIVE, AdventurePreference.INDOOR, 60);
+        addQuest("One Minute Nature Film", "Tell a tiny story about nature", "Film a plant or landscape from a safe spot. Avoid disturbing wildlife. Write a caption or upload a still.", "Photography", Mood.CURIOUS, AdventurePreference.OUTDOOR, 30);
+        addQuest("Repair Cafe Plan", "Design a community repair event", "List common repair needs, safe activities and a possible venue. Make a poster without collecting personal data.", "Community", Mood.CREATIVE, AdventurePreference.INDOOR, 30);
+        addQuest("Origami Zoo", "Fold three paper animals", "Use paper folding instructions and arrange your animals into a scene.", "Craft", Mood.RELAXED, AdventurePreference.INDOOR, 30);
+        addQuest("Design a Better Bus Stop", "Sketch an inclusive bus stop", "Observe from a safe location or use your imagination. Sketch shade, seating and accessible information.", "Design", Mood.CREATIVE, AdventurePreference.ANYWHERE, 30);
+
         System.out.println(
             "WonderVerse adventure quests initialized."
         );

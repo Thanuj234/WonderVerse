@@ -29,6 +29,29 @@ import jakarta.persistence.LockModeType;
 public class QuizService {
 
     private static final int QUESTION_COUNT = 5;
+    private record Round(List<Long> ids, long expiresAt) {}
+    private final Map<String, Round> rounds = new java.util.LinkedHashMap<>();
+    private synchronized List<QuizQuestion> startRound(String email, TopicCategory category) {
+        String key = email + "|" + category.name();
+        long now = System.currentTimeMillis();
+        Round previous = rounds.get(key);
+        rounds.entrySet().removeIf(e -> e.getValue().expiresAt() < now);
+        List<QuizQuestion> pool = new ArrayList<>(questionRepository.findByCategoryAndActiveTrueOrderByIdAsc(category));
+        if (previous != null && pool.size() >= QUESTION_COUNT * 2) pool.removeIf(q -> previous.ids().contains(q.getId()));
+        if (pool.size() < QUESTION_COUNT) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz unavailable");
+        java.util.Collections.shuffle(pool);
+        List<QuizQuestion> chosen = List.copyOf(pool.subList(0, QUESTION_COUNT));
+        if (rounds.size() >= 5000) rounds.remove(rounds.keySet().iterator().next());
+        rounds.put(key, new Round(chosen.stream().map(QuizQuestion::getId).toList(), now + 3600000));
+        return chosen;
+    }
+    private synchronized List<QuizQuestion> submittedRound(String email, TopicCategory category) {
+        Round round = rounds.get(email + "|" + category.name());
+        if (round == null || round.expiresAt() < System.currentTimeMillis()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Round expired. Start a new quiz.");
+        List<QuizQuestion> result = questionRepository.findAllById(round.ids());
+        if (result.size() != QUESTION_COUNT || result.stream().anyMatch(q -> !q.isActive() || q.getCategory() != category)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Start a new quiz.");
+        return result;
+    }
 
     private static final int XP_PER_ANSWER = 10;
 
@@ -57,10 +80,10 @@ public class QuizService {
 
     @Transactional(readOnly = true)
     public List<QuizQuestionResponse> getQuestions(
-        TopicCategory category
+        TopicCategory category, String email
     ) {
 
-        return loadQuestions(category)
+        return startRound(email, category)
 
             .stream()
 
@@ -121,7 +144,7 @@ public class QuizService {
         );
 
         List<QuizQuestion> questions =
-            loadQuestions(request.category());
+            submittedRound(email, request.category());
 
         Set<Long> expectedIds = questions.stream()
 

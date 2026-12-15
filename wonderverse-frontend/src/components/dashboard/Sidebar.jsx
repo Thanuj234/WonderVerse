@@ -103,39 +103,7 @@ export default function Sidebar() {
   const navClass = ({ isActive }) =>
     `wv-nav-item ${isActive ? "active" : ""}`;
 
-  const focusComposer = () => {
-    const composer = document.getElementById(
-      "create-experience"
-    );
-
-    if (composer) {
-      composer.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-
-      composer.querySelector("textarea")?.focus({
-        preventScroll: true,
-      });
-    }
-  };
-
-  useEffect(() => {
-    if (
-      location.pathname === "/home" &&
-      location.hash === "#create-experience"
-    ) {
-      focusComposer();
-    }
-  }, [location.pathname, location.hash]);
-
-  const handleCreate = () => {
-    if (location.pathname === "/home") {
-      focusComposer();
-    } else {
-      navigate("/home#create-experience");
-    }
-  };
+  const handleCreate = () => navigate("/compose");
 
   const handleLogout = () => {
     logout();

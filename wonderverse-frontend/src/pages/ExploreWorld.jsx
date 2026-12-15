@@ -1,3 +1,4 @@
+import PracticeRounds from "../components/PracticeRounds";
 import { useEffect, useState } from "react";
 
 import { Link, useSearchParams } from "react-router-dom";
@@ -316,6 +317,7 @@ export default function ExploreWorld() {
               </div>
 
             </section>
+            <PracticeRounds mode="explore" />
 
             <div className="ex-tabs">
 

@@ -18,6 +18,9 @@ import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import Onboarding from "./pages/auth/Onboarding";
 
+import Create from "./pages/Create";
+import PostDetails from "./pages/PostDetails";
+import Notifications from "./pages/Notifications";
 import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import Saved from "./pages/Saved";
@@ -74,6 +77,9 @@ function GuestRoute({ children }) {
 }
 
 const protectedPages = [
+ {path:"/compose",Component:Create},
+ {path:"/posts/:id",Component:PostDetails},
+ {path:"/notifications",Component:Notifications},
 
   { path: "/onboarding", Component: Onboarding },
 

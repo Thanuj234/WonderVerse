@@ -20,6 +20,7 @@ import com.wonderverse.repository.UserRepository;
 
 @Service
 public class CommentService {
+    private final NotificationService notifications;
 
     private final PostCommentRepository commentRepository;
 
@@ -28,9 +29,11 @@ public class CommentService {
     private final UserRepository userRepository;
 
     public CommentService(
+            NotificationService notifications,
             PostCommentRepository commentRepository,
             PostRepository postRepository,
             UserRepository userRepository) {
+        this.notifications = notifications;
 
         this.commentRepository = commentRepository;
         this.postRepository = postRepository;
@@ -61,6 +64,7 @@ public class CommentService {
 
         PostComment savedComment =
             commentRepository.saveAndFlush(comment);
+        notifications.emit(post.getUser().getId(), user.getId(), "SOCIAL", user.getFullName()+" commented on your post", "/posts/"+postId);
 
         return mapToResponse(
             savedComment,

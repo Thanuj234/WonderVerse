@@ -1,3 +1,6 @@
+import NotificationList from "./NotificationList";
+import {getNotificationCount} from "../../api/notificationApi";
+import "../../styles/socialUpgrade.css";
 import {
   useState,
   useRef,
@@ -65,8 +68,8 @@ export default function Topbar() {
 
   const notificationRef = useRef(null);
 
-  const notificationCount =
-    stats?.totalNotifications || 0;
+  const [notificationCount,setNotificationCount]=useState(0);
+  useEffect(()=>{let active=true;const refresh=()=>getNotificationCount().then(n=>{if(active)setNotificationCount(n)}).catch(()=>{});refresh();const timer=setInterval(refresh,10000);window.addEventListener("wv:notifications",refresh);return()=>{active=false;clearInterval(timer);window.removeEventListener("wv:notifications",refresh)}},[user?.id]);
 
   useEffect(() => {
 
@@ -349,149 +352,7 @@ export default function Topbar() {
 
           </button>
 
-          {showNotifications && (
-
-            <div className="integration-notifications">
-
-              <div className="integration-notification-header">
-
-                <h3>Notifications</h3>
-
-                <button
-                  className="wv-icon-button"
-                  onClick={() =>
-                    setShowNotifications(false)
-                  }
-                  aria-label="Close notifications"
-                >
-
-                  <X size={17} />
-
-                </button>
-
-              </div>
-
-              {notificationError && (
-
-                <p className="integration-muted">
-
-                  Unable to refresh notifications.
-
-                </p>
-
-              )}
-
-              {!stats && !notificationError && (
-
-                <p className="integration-muted">
-
-                  Loading notifications...
-
-                </p>
-
-              )}
-
-              {stats &&
-                notificationCount === 0 && (
-
-                  <div className="integration-notification-empty">
-
-                    <CheckCircle2
-                      size={32}
-                      color="#2DD4BF"
-                    />
-
-                    <strong>You're all caught up!</strong>
-
-                    <small>No pending notifications.</small>
-
-                  </div>
-
-                )}
-
-              {stats?.requests.map(item => (
-
-                <Link
-                  key={item.id}
-                  to="/connect?tab=REQUESTS"
-                  className="integration-notification-item"
-                  onClick={() =>
-                    setShowNotifications(false)
-                  }
-                >
-
-                  <Avatar
-                    name={item.person.fullName}
-                    image={item.person.profileImageUrl}
-                    size={38}
-                  />
-
-                  <div>
-
-                    <strong>
-                      {item.person.fullName}
-                    </strong>
-
-                    <small>
-                      Sent you a friend request
-                    </small>
-
-                  </div>
-
-                  <UserPlus
-                    size={17}
-                    color="#2DD4BF"
-                  />
-
-                </Link>
-
-              ))}
-
-              {stats?.friends
-                .filter(item => item.unreadMessages > 0)
-                .map(item => (
-
-                  <Link
-                    key={item.id}
-                    to="/messages"
-                    className="integration-notification-item"
-                    onClick={() =>
-                      setShowNotifications(false)
-                    }
-                  >
-
-                    <Avatar
-                      name={item.person.fullName}
-                      image={item.person.profileImageUrl}
-                      size={38}
-                    />
-
-                    <div>
-
-                      <strong>
-                        {item.person.fullName}
-                      </strong>
-
-                      <small>
-
-                        {item.unreadMessages} unread messages
-
-                      </small>
-
-                    </div>
-
-                    <MessageCircle
-                      size={17}
-                      color="#A78BFA"
-                    />
-
-                  </Link>
-
-                ))}
-
-            </div>
-
-          )}
+          {showNotifications && <div className="integration-notifications"><NotificationList compact/></div>}
 
         </div>
 

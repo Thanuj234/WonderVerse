@@ -28,6 +28,7 @@ import jakarta.persistence.LockModeType;
 
 @Service
 public class PassportService {
+    private final NotificationService notifications;
 
     private final UserBadgeRepository badgeRepository;
 
@@ -38,10 +39,12 @@ public class PassportService {
     private final EntityManager entityManager;
 
     public PassportService(
+            NotificationService notifications,
             UserBadgeRepository badgeRepository,
             UserAdventureRepository adventureRepository,
             LevelService levelService,
             EntityManager entityManager) {
+        this.notifications = notifications;
 
         this.badgeRepository = badgeRepository;
 
@@ -309,6 +312,7 @@ public class PassportService {
         badge.setBadgeType(type);
 
         badgeRepository.save(badge);
+        notifications.emit(user.getId(), null, "ACHIEVEMENTS", "Badge unlocked: "+type.name(), "/passport");
     }
 
     // Lock user to prevent concurrent duplicate badges

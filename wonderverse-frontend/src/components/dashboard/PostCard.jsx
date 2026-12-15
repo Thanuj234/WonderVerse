@@ -221,7 +221,7 @@ export default function PostCard({
 
     const profileUrl = new URL(
 
-      `/profile/${encodeURIComponent(post.author.username)}`,
+      `/posts/${post.id}`,
 
       window.location.origin
 

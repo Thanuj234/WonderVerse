@@ -365,6 +365,36 @@ public class QuizDataInitializer
             "Florence was a major center of Renaissance art, architecture and scholarship."
         );
 
+        add(TopicCategory.SPACE, "Which planet has the Great Red Spot?", "Venus", "Mars", "Mercury", "Jupiter", "D", "Correct answer: Jupiter.");
+        add(TopicCategory.SPACE, "What powers the Sun?", "Electric batteries", "Friction", "Nuclear fusion", "Combustion", "C", "Correct answer: Nuclear fusion.");
+        add(TopicCategory.SPACE, "Which galaxy contains our solar system?", "Andromeda", "Sombrero", "Whirlpool", "Milky Way", "D", "Correct answer: Milky Way.");
+        add(TopicCategory.SPACE, "What is a light-year a unit of?", "Time", "Mass", "Distance", "Temperature", "C", "Correct answer: Distance.");
+        add(TopicCategory.SPACE, "Which planet is closest to the Sun?", "Earth", "Mars", "Saturn", "Mercury", "D", "Correct answer: Mercury.");
+        add(TopicCategory.SCIENCE, "What is the chemical symbol for gold?", "Ag", "O", "Fe", "Au", "D", "Correct answer: Au.");
+        add(TopicCategory.SCIENCE, "What carries oxygen in human blood?", "Starch", "Insulin", "Hemoglobin", "Keratin", "C", "Correct answer: Hemoglobin.");
+        add(TopicCategory.SCIENCE, "Which gas do plants absorb for photosynthesis?", "Helium", "Argon", "Carbon dioxide", "Neon", "C", "Correct answer: Carbon dioxide.");
+        add(TopicCategory.SCIENCE, "What is the SI unit of force?", "Newton", "Joule", "Watt", "Pascal", "A", "Correct answer: Newton.");
+        add(TopicCategory.SCIENCE, "Which organ pumps blood?", "Liver", "Kidney", "Heart", "Lung", "C", "Correct answer: Heart.");
+        add(TopicCategory.TECHNOLOGY, "What does DNS resolve?", "Images to sound", "Passwords to usernames", "Files to folders", "Domain names to IP addresses", "D", "Correct answer: Domain names to IP addresses.");
+        add(TopicCategory.TECHNOLOGY, "Which data structure uses FIFO?", "Set", "Tree", "Stack", "Queue", "D", "Correct answer: Queue.");
+        add(TopicCategory.TECHNOLOGY, "What does HTTPS use to protect data in transit?", "SQL", "HTML", "TLS", "CSS", "C", "Correct answer: TLS.");
+        add(TopicCategory.TECHNOLOGY, "Which language is used to query relational databases?", "HTML", "SVG", "CSS", "SQL", "D", "Correct answer: SQL.");
+        add(TopicCategory.TECHNOLOGY, "What does RAM store?", "Working data temporarily", "Only permanent backups", "Only network cables", "Only printed pages", "A", "Correct answer: Working data temporarily.");
+        add(TopicCategory.PSYCHOLOGY, "What is spaced practice?", "Skipping sleep", "Learning across separated sessions", "Avoiding recall", "Studying once only", "B", "Correct answer: Learning across separated sessions.");
+        add(TopicCategory.PSYCHOLOGY, "What is confirmation bias?", "Random guessing", "Physical fatigue", "Perfect recall", "Favoring evidence supporting existing beliefs", "D", "Correct answer: Favoring evidence supporting existing beliefs.");
+        add(TopicCategory.PSYCHOLOGY, "What is working memory?", "Permanent archive", "Visual acuity", "Temporary mental workspace", "Muscle strength", "C", "Correct answer: Temporary mental workspace.");
+        add(TopicCategory.PSYCHOLOGY, "What is empathy?", "Winning arguments", "Ignoring feelings", "Always agreeing", "Understanding another perspective", "D", "Correct answer: Understanding another perspective.");
+        add(TopicCategory.PSYCHOLOGY, "What is retrieval practice?", "Recalling learned information", "Only rereading", "Copying without thinking", "Avoiding tests", "A", "Correct answer: Recalling learned information.");
+        add(TopicCategory.NATURE, "Which animals are pollinators?", "Many bees", "All whales", "All snakes", "All sharks", "A", "Correct answer: Many bees.");
+        add(TopicCategory.NATURE, "What is an ecosystem?", "Organisms and their environment", "Only rainfall", "Only soil", "Only a single animal", "A", "Correct answer: Organisms and their environment.");
+        add(TopicCategory.NATURE, "Which process releases water vapor from leaves?", "Combustion", "Sedimentation", "Freezing", "Transpiration", "D", "Correct answer: Transpiration.");
+        add(TopicCategory.NATURE, "What do decomposers do?", "Stop rainfall", "Make rocks orbit", "Break down organic matter", "Create sunlight", "C", "Correct answer: Break down organic matter.");
+        add(TopicCategory.NATURE, "Which habitat is dominated by salt-tolerant coastal trees?", "Desert", "Mangrove", "Tundra", "Alpine meadow", "B", "Correct answer: Mangrove.");
+        add(TopicCategory.HISTORY, "Which civilization developed cuneiform writing?", "Vikings", "Romans", "Sumerians", "Incas", "C", "Correct answer: Sumerians.");
+        add(TopicCategory.HISTORY, "Where did the Industrial Revolution begin?", "Japan", "Australia", "Brazil", "Britain", "D", "Correct answer: Britain.");
+        add(TopicCategory.HISTORY, "Which empire built many roads across ancient Europe?", "Inca Empire", "Aztec Empire", "Roman Empire", "Mali Empire", "C", "Correct answer: Roman Empire.");
+        add(TopicCategory.HISTORY, "Which city was formerly called Constantinople?", "Oslo", "Madrid", "Istanbul", "Paris", "C", "Correct answer: Istanbul.");
+        add(TopicCategory.HISTORY, "Which civilization built Machu Picchu?", "Inca", "Roman", "Egyptian", "Viking", "A", "Correct answer: Inca.");
         System.out.println(
             "WonderVerse quiz questions initialized."
         );
