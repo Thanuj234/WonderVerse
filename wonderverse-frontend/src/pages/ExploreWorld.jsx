@@ -1,3 +1,4 @@
+import WorldCommunity from "../components/dashboard/WorldCommunity";
 import PracticeRounds from "../components/PracticeRounds";
 import { useEffect, useState } from "react";
 
@@ -565,6 +566,7 @@ export default function ExploreWorld() {
 
             )}
 
+          <WorldCommunity world="EXPLORE" />
           </main>
 
           <RightSidebar />

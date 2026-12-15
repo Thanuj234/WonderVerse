@@ -1,3 +1,4 @@
+import WorldCommunity from "../components/dashboard/WorldCommunity";
 import { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
@@ -1885,6 +1886,7 @@ export default function CreativeWorld() {
 
             )}
 
+          <WorldCommunity world="CREATIVE" />
           </main>
 
           <RightSidebar />

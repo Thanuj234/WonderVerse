@@ -1,3 +1,4 @@
+import WorldCommunity from "../components/dashboard/WorldCommunity";
 import { useEffect, useState } from "react";
 
 import { useNavigate } from "react-router-dom";
@@ -909,6 +910,7 @@ export default function Adventure() {
 
             )}
 
+          <WorldCommunity world="ADVENTURE" />
           </main>
 
           <RightSidebar />

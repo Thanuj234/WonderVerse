@@ -1,3 +1,4 @@
+import WorldCommunity from "../components/dashboard/WorldCommunity";
 import {
   useEffect,
   useState,
@@ -1771,6 +1772,7 @@ const setTab = nextTab => {
 
             )}
 
+          <WorldCommunity world="CONNECT" />
           </main>
 
           <RightSidebar />

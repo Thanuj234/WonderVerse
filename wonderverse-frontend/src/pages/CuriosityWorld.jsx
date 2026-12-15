@@ -1,3 +1,4 @@
+import WorldCommunity from "../components/dashboard/WorldCommunity";
 import { useEffect, useState } from "react";
 
 import { Link, useNavigate } from "react-router-dom";
@@ -680,6 +681,7 @@ export default function CuriosityWorld() {
 
             </section>
 
+          <WorldCommunity world="CURIOSITY" />
           </main>
 
           <RightSidebar />
