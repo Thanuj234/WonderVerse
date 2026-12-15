@@ -23,3 +23,6 @@ export const getCurrentUser = async () => {
 
   return response.data;
 };
+export async function sendOtp(email,purpose){return (await api.post("/auth/otp/send",{email,purpose})).data;}
+export async function otpLogin(email,otp){return (await api.post("/auth/otp/login",{email,otp})).data;}
+export async function resetPassword(email,otp,password){return (await api.post("/auth/otp/reset",{email,otp,password})).data;}

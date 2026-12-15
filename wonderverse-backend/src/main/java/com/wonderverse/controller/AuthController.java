@@ -20,8 +20,10 @@ import jakarta.validation.Valid;
 public class AuthController {
 
     private final AuthService authService;
+    private final com.wonderverse.service.OtpService otp;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, com.wonderverse.service.OtpService otp) {
+        this.otp=otp;
 
         this.authService = authService;
 
@@ -31,6 +33,7 @@ public class AuthController {
     public ResponseEntity<AuthResponse> register(
 
             @Valid @RequestBody RegisterRequest request) {
+        otp.verify(request.getEmail(), com.wonderverse.service.OtpService.Purpose.REGISTER, request.getOtp());
 
         return ResponseEntity
 

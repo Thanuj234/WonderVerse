@@ -9,6 +9,7 @@ import {
   registerUser,
   loginUser,
   getCurrentUser,
+  otpLogin,
 } from "../api/AuthApi";
 
 
@@ -137,6 +138,7 @@ export function AuthProvider({ children }) {
         authError,
         isAuthenticated: Boolean(user),
         register,
+        loginWithOtp: async (email, otp) => saveSession(await otpLogin(email, otp)),
         login,
         logout,
         refreshUser,

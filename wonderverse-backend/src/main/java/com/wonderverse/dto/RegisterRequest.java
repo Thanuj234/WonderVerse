@@ -32,5 +32,6 @@ public class RegisterRequest {
         message = "Password must contain 8 to 72 characters"
     )
     private String password;
+    @NotBlank @Pattern(regexp="[0-9]{6}") private String otp;
 
 }

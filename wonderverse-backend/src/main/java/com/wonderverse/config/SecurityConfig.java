@@ -151,7 +151,8 @@ public class SecurityConfig {
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/register",
-                    "/api/auth/login"
+                    "/api/auth/login",
+                    "/api/auth/otp/send", "/api/auth/otp/login", "/api/auth/otp/reset"
                 ).permitAll()
 
                 // Only authenticated users can upload
